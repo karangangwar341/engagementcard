@@ -76,7 +76,7 @@ window.INVITATION_DATA = {
     cardVenueName: "Shree Lakshmi Vatika Marriage Garden",
     cardVenueAddress: "Pakka Talab, Purbia Tola, Etawah, UP 206001",
     quickSchedule: [
-      { label: "Bariksha", value: "29 Jan · 3:00 PM onwards" },
+      { label: "Bariksha", value: "29 Jan · 4:00 PM onwards" },
       { label: "Engagement", value: "29 Jan · 7:00 PM onwards" }
     ],
     // ISO timestamp used for the live countdown timer (IST +05:30)
@@ -120,7 +120,7 @@ window.INVITATION_DATA = {
   events: {
     heading: "Auspicious Celebrations",
     shlok: "",
-    subtitle: "Join us at Shree Lakshmi Vatika Marriage Garden for Bariksha at 3:00 PM followed by the Engagement Ceremony at 7:00 PM.",
+    subtitle: "Join us at Shree Lakshmi Vatika Marriage Garden for Bariksha at 4:00 PM followed by the Engagement Ceremony at 7:00 PM.",
     items: [
       {
         id: "bariksha",
@@ -128,7 +128,7 @@ window.INVITATION_DATA = {
         title: "Bariksha",
         description: "An auspicious afternoon of traditional blessings, sweet offerings, and joyous family warmth welcoming the union.",
         dateLabel: "Friday, 29 January 2027",
-        timeLabel: "3:00 PM onwards",
+        timeLabel: "4:00 PM onwards",
         venueName: "Shree Lakshmi Vatika Marriage Garden",
         venueAddress: "Pakka Talab, Purbia Tola, Etawah, Uttar Pradesh 206001",
         mapUrl: "https://www.google.com/maps/place/Shree+Lakshmi+Vatika+Marriage+Garden/@26.7799695,79.0110036,17z/data=!3m1!4b1!4m6!3m5!1s0x3975df4266b9a919:0x1fb38a2aeee787e0!8m2!3d26.7799695!4d79.0110036!16s%2Fg%2F11gy1wmld7",
@@ -137,7 +137,7 @@ window.INVITATION_DATA = {
         addToCalendar: true,
         calendar: {
           title: "Aman & Deepali — Bariksha",
-          startUTC: "20270129T093000Z",
+          startUTC: "20270129T103000Z",
           endUTC: "20270129T130000Z",
           location: "Shree Lakshmi Vatika Marriage Garden, Pakka Talab, Purbia Tola, Etawah, Uttar Pradesh 206001",
           description: "Bariksha ceremony for Aman & Deepali at Shree Lakshmi Vatika Marriage Garden."
