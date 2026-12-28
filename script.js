@@ -441,6 +441,7 @@
       if (gate.classList.contains("is-opening")) return;
       gate.classList.add("is-opening");
       document.body.classList.remove("gate-locked");
+      window.startBackgroundMusic?.();
       setTimeout(() => {
         gate.classList.add("is-hidden");
         updateParallax(true);
@@ -738,9 +739,54 @@
   }
 
   /* ------------------------------------------------------------------------
+     9. Background Music (Starts on Bow Untie + Subtle Mute/Unmute Toggle)
+     ------------------------------------------------------------------------ */
+  function setupBackgroundMusic() {
+    const audio = $("#bg-music");
+    const toggle = $("#music-toggle");
+    if (!audio || !data.music?.src) return;
+
+    audio.src = data.music.src;
+    audio.volume = typeof data.music.volume === "number" ? data.music.volume : 0.45;
+    let audioAvailable = true;
+
+    function syncToggle() {
+      if (!toggle || !audioAvailable) return;
+      toggle.hidden = false;
+      const playing = !audio.paused && !audio.ended;
+      toggle.classList.toggle("is-playing", playing);
+      toggle.setAttribute("aria-pressed", String(playing));
+    }
+
+    audio.addEventListener("error", () => {
+      audioAvailable = false;
+      if (toggle) toggle.hidden = true;
+    });
+    audio.addEventListener("play", syncToggle);
+    audio.addEventListener("pause", syncToggle);
+
+    window.startBackgroundMusic = function () {
+      if (!audioAvailable) return;
+      audio.play().then(syncToggle).catch(() => {
+        syncToggle();
+      });
+    };
+
+    toggle?.addEventListener("click", () => {
+      if (!audioAvailable) return;
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   populateContent();
+  setupBackgroundMusic();
   setupGate();
   setupRevealObserver();
   setupCountdown();

@@ -174,6 +174,13 @@ window.INVITATION_DATA = {
     replayLabel: "Replay Entrance"
   },
 
+  // Background music (place your MP3 file at audio/baandha-naino-se.mp3)
+  music: {
+    src: "audio/baandha-naino-se.mp3",
+    title: "Baandha Naino Se Naino Ka Dera",
+    volume: 0.45
+  },
+
   // Shared artwork paths (true transparent PNG cutouts for seamless layering)
   assets: {
     parchmentTexture: "images/parchment-texture.jpg?v=4",
