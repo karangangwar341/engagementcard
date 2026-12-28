@@ -44,7 +44,7 @@ body {
 }
 
 .hero-foliage-pos {
-  top: var(--header-h);
+  top: 0;
   width: clamp(160px, 21vw, 310px);
 }
 
@@ -75,26 +75,118 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   3. HEADER
+   3. HEIRLOOM FLOATING HEADER BANNER (INTEGRATED WITH WATERCOLOR HERO)
    -------------------------------------------------------------------------- */
 .site-header {
-  background: rgba(251, 247, 238, 0.86);
-  border-bottom: 1px solid rgba(223, 204, 166, 0.65);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: background-color 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
 }
 
-/* Hide repeated couple name in header on initial load; reveal smoothly on scroll */
+/* Soft tapering antique-gold bottom rule that glows in once scrolled */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(181, 136, 51, 0.32) 20%,
+    rgba(109, 31, 40, 0.36) 50%,
+    rgba(181, 136, 51, 0.32) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 360ms var(--ease-out);
+  pointer-events: none;
+}
+
+.site-header.is-scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 244, 0.94) 0%,
+    rgba(249, 242, 226, 0.88) 100%
+  );
+  box-shadow: 0 10px 28px -20px rgba(84, 21, 29, 0.24);
+}
+
+.site-header.is-scrolled::after {
+  opacity: 1;
+}
+
+/* Hide repeated couple name in header at top of hero; glide in smoothly on scroll */
 .brand-wordmark {
   color: var(--olive-primary);
   opacity: 0;
-  transform: translate3d(0, 4px, 0);
+  transform: translate3d(-8px, 0, 0);
   pointer-events: none;
-  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
 }
 
 .site-header.is-scrolled .brand-wordmark {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
+}
+
+/* Floating ivory-and-gold capsule nav over the sky, settling cleanly into bar on scroll */
+.header-nav {
+  padding: 0.34rem 1.35rem;
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.8);
+  border: 1px solid rgba(181, 136, 51, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 10px 26px -14px rgba(84, 21, 29, 0.22);
+  gap: 0.95rem;
+  transition:
+    background-color 320ms var(--ease-out),
+    border-color 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out),
+    padding 320ms var(--ease-out);
+}
+
+.site-header.is-scrolled .header-nav {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0.25rem 0;
+}
+
+.nav-ornament {
+  font-size: 0.56rem;
+  line-height: 1;
+  color: var(--gold-accent);
+  opacity: 0.82;
+  user-select: none;
+  pointer-events: none;
+}
+
+.header-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-royal);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive-primary);
+  padding: 0.16rem 0.08rem;
+}
+
+.header-nav a::after {
+  background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+}
+
+.header-nav a:hover,
+.header-nav a:focus-visible {
+  color: var(--sage-dark);
 }
 /* --------------------------------------------------------------------------
    4. ELEGANT REFERENCE-STYLE FOLDED FLORAL ENTRANCE GATE
@@ -150,7 +242,7 @@ body {
 }
 
 .gate-top {
-  padding-bottom: clamp(2.1rem, 5.2vh, 3.3rem);
+  padding-bottom: clamp(1.5rem, 4.2vh, 2.75rem);
 }
 
 .gate-bottom {
@@ -175,43 +267,51 @@ body {
   color: #755b52;
 }
 
-/* Regal uppercase serif couple names + sweeping antique-gold script "&" */
+/* Regal uppercase serif couple names stacked cleanly on 3 centered lines (Aman / & / Deepali) */
 .gate-names {
   margin: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.12em 0.34em;
+  gap: 0.04em;
   font-family: var(--font-royal);
-  font-size: clamp(2.25rem, 6.2vw, 3.55rem);
+  font-size: clamp(2.15rem, 5.6vw, 3.2rem);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 1.02;
   color: #4b2d2c;
   text-shadow: 0 2px 16px rgba(255, 252, 246, 0.92);
   padding-bottom: 0;
 }
 
+.gate-name-word {
+  display: block;
+}
+
 .gate-amp {
+  display: block;
   font-family: var(--font-script);
-  font-size: 1.38em;
+  font-size: 1.15em;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
+  line-height: 0.78;
   color: #b78d43;
-  margin-inline: 0.04em;
-  transform: translateY(0.05em);
+  margin-block: 0.02em;
+  transform: none;
 }
 
 .gate-subtitle {
-  margin: 0.45rem 0 0;
+  margin: 0.5rem 0 0;
+  max-width: none;
   font-family: var(--font-sans);
-  font-size: clamp(0.68rem, 1.6vw, 0.78rem);
+  font-size: clamp(0.6rem, 1.55vw, 0.76rem);
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
+  line-height: 1.45;
   color: #7d5a58;
 }
 
@@ -334,20 +434,8 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   5. HEADER
+   5. HEADER LINK ACCENTS (inherited cleanly from Section 3)
    -------------------------------------------------------------------------- */
-.header-nav a {
-  color: var(--olive-muted);
-}
-
-.header-nav a::after {
-  background: var(--gold-accent);
-}
-
-.header-nav a:hover,
-.header-nav a:focus-visible {
-  color: var(--olive-primary);
-}
 
 /* --------------------------------------------------------------------------
    6. HERO: FULL VIVID WATERCOLOR SKY, MOUNTAINS & COUPLE (ZERO WASHOUT!)
@@ -429,7 +517,7 @@ body {
   font-size: clamp(1.06rem, 2.2vw, 1.24rem);
   line-height: 1.5;
   color: #3f2323;
-  text-shadow: none;
+  text-shadow: 0 1px 10px rgba(255, 252, 244, 0.86);
   background: transparent;
 }
 
@@ -455,14 +543,14 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   7. ROYAL ANCIENT PAPER SCROLL (UNROLLS SMOOTHLY ON SCROLL)
+   7. ROYAL ANCIENT PAPER SCROLL (100% GPU DOUBLE-TRANSFORM CURTAIN UNROLL)
    -------------------------------------------------------------------------- */
 .hero-phase-reveal {
-  top: calc(var(--header-h) + 1.25rem);
+  top: calc(var(--header-h) + 1.15rem);
   --unroll: var(--unroll-eased, 0);
-  --appear-t: clamp(0, calc((var(--scroll-p) - 0.14) / 0.12), 1);
+  --appear-t: var(--appear-eased, 0);
   opacity: var(--appear-t);
-  transform: translate3d(0, calc((1 - var(--appear-t)) * 18px), 0);
+  transform: translate3d(0, calc((1 - var(--appear-t)) * 16px), 0) scale(calc(0.97 + var(--appear-t) * 0.03));
   pointer-events: none;
 }
 
@@ -476,96 +564,140 @@ body {
   -webkit-backdrop-filter: none;
   border: 0;
   box-shadow: none;
-  filter: drop-shadow(0 20px 36px rgba(72, 34, 22, 0.22));
 }
 
-/* Carved teakwood & antique-gold turned scroll rollers */
+/* Carved teakwood & turned antique-brass scroll rollers */
 .scroll-roller {
   position: relative;
   display: flex;
   align-items: center;
-  width: calc(100% + 36px);
-  margin-left: -18px;
-  height: 22px;
+  width: calc(100% + 40px);
+  margin-left: -20px;
+  height: 24px;
   z-index: 3;
 }
 
 .roller-rod {
   flex: 1;
-  height: 16px;
-  border-radius: 4px;
+  height: 15px;
   background: linear-gradient(
     180deg,
-    #4c2b17 0%,
-    #8d5e37 22%,
-    #c69761 44%,
-    #9f6d40 68%,
-    #522f19 100%
+    #3f2111 0%,
+    #7e512d 18%,
+    #cb9c63 40%,
+    #e0b87f 48%,
+    #9f6d40 70%,
+    #452512 100%
   );
-  border-top: 1px solid rgba(255, 228, 178, 0.45);
-  border-bottom: 1px solid rgba(44, 22, 10, 0.65);
+  border-top: 1px solid rgba(255, 232, 184, 0.5);
+  border-bottom: 1px solid rgba(36, 16, 6, 0.72);
   box-shadow:
-    inset 0 0 0 1px rgba(181, 136, 51, 0.22),
-    0 5px 12px rgba(48, 24, 12, 0.28);
+    inset 0 0 0 1px rgba(181, 136, 51, 0.25),
+    0 5px 14px rgba(48, 24, 12, 0.28);
 }
 
 .roller-finial {
-  width: 24px;
+  position: relative;
+  width: 26px;
   height: 22px;
   flex-shrink: 0;
   background: linear-gradient(
     180deg,
-    #78531b 0%,
-    #d6af5e 32%,
-    #f3d893 48%,
+    #6e4a16 0%,
+    #cfa450 28%,
+    #fae29d 46%,
     #b68934 74%,
-    #664513 100%
+    #5b3b0f 100%
   );
-  border: 1px solid rgba(92, 62, 16, 0.55);
-  box-shadow: 0 3px 8px rgba(48, 24, 12, 0.3);
+  border: 1px solid rgba(92, 62, 16, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 210, 0.65),
+    0 4px 10px rgba(48, 24, 12, 0.3);
+}
+
+.roller-finial::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 4px;
+  background: linear-gradient(180deg, #5e3d10, #f5da94 50%, #5e3d10);
 }
 
 .roller-finial-left {
-  border-radius: 10px 3px 3px 10px;
+  border-radius: 12px 3px 3px 12px;
   margin-right: -1px;
 }
 
+.roller-finial-left::after {
+  right: 3px;
+}
+
 .roller-finial-right {
-  border-radius: 3px 10px 10px 3px;
+  border-radius: 3px 12px 12px 3px;
   margin-left: -1px;
+}
+
+.roller-finial-right::after {
+  left: 3px;
 }
 
 .scroll-body-wrap {
   position: relative;
-  margin-top: -4px;
+  margin-top: -5px;
 }
 
-/* Aged vintage parchment sheet unrolled smoothly via GPU clip-path */
+/* Pure GPU-composited growing shadow behind the unrolling sheet (zero filter pass) */
+.scroll-shadow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: 0 22px 42px -12px rgba(72, 34, 22, 0.28);
+  transform-origin: top center;
+  transform: scaleY(var(--unroll));
+  opacity: var(--unroll);
+  will-change: transform, opacity;
+}
+
+.scroll-clip {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Double-transform GPU curtain: .scroll-mask sweeps top->bottom while .scroll-parchment-sheet counter-translates to stay stationary */
+.scroll-mask {
+  overflow: hidden;
+  transform: translate3d(0, calc((var(--unroll) - 1) * 100%), 0);
+  will-change: transform;
+}
+
 .scroll-parchment-sheet {
   position: relative;
   background:
-    radial-gradient(ellipse at 50% 50%, rgba(255, 252, 242, 0.96) 52%, rgba(235, 217, 180, 0.94) 100%),
-    linear-gradient(90deg, #e5d0a4 0%, #fbf5e4 7%, #fffdf5 50%, #fbf5e4 93%, #e5d0a4 100%);
+    radial-gradient(ellipse at 50% 48%, rgba(255, 253, 245, 0.98) 54%, rgba(235, 217, 178, 0.95) 100%),
+    linear-gradient(90deg, #e0c896 0%, #faf3df 6%, #fffdf6 50%, #faf3df 94%, #e0c896 100%);
   border-inline: 1px solid rgba(154, 114, 52, 0.52);
   box-shadow:
-    inset 0 22px 24px -14px rgba(86, 52, 20, 0.32),
-    inset 0 -22px 24px -14px rgba(86, 52, 20, 0.28),
+    inset 0 22px 24px -14px rgba(86, 52, 20, 0.3),
+    inset 0 -22px 24px -14px rgba(86, 52, 20, 0.26),
     inset 14px 0 18px -12px rgba(132, 92, 42, 0.24),
     inset -14px 0 18px -12px rgba(132, 92, 42, 0.24);
-  clip-path: inset(0 0 calc((1 - var(--unroll)) * 100%) 0);
-  will-change: clip-path;
+  transform: translate3d(0, calc((1 - var(--unroll)) * 100%), 0);
+  will-change: transform;
 }
 
-/* Subtle inner maroon & antique-gold manuscript border */
+/* Double manuscript border inside parchment */
 .scroll-parchment-sheet::before {
   content: "";
   position: absolute;
   inset: 0.55rem 0.65rem;
-  border: 1px solid rgba(109, 31, 40, 0.22);
+  border: 1px solid rgba(109, 31, 40, 0.2);
+  box-shadow: inset 0 0 0 3px rgba(255, 252, 242, 0.55), inset 0 0 0 4px rgba(181, 136, 51, 0.22);
   pointer-events: none;
 }
 
-/* Bottom roller track moves in lockstep with the clip-path bottom edge */
+/* Bottom roller track moves in exact lockstep with the curtain edge */
 .scroll-roller-bottom-track {
   position: absolute;
   inset: 0;
@@ -585,7 +717,7 @@ body {
 .reveal-card-inner {
   position: relative;
   z-index: 1;
-  padding: clamp(1.35rem, 2.8vh, 1.85rem) clamp(1.35rem, 3.4vw, 2.2rem) clamp(1.25rem, 2.5vh, 1.65rem);
+  padding: clamp(1.35rem, 2.8vh, 1.85rem) clamp(1.45rem, 3.6vw, 2.3rem) clamp(1.3rem, 2.6vh, 1.7rem);
   border-radius: 0;
   border: 0;
 }
@@ -618,7 +750,7 @@ body {
 }
 
 .reveal-venue {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.52rem;
   font-size: 0.88rem;
   font-style: italic;
   color: var(--olive-muted);
@@ -628,19 +760,31 @@ body {
   color: var(--olive-primary);
 }
 
+/* Open tapering gold hairline schedule strip (no boxy card-inside-scroll) */
 .quick-schedule-pill {
+  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.18rem;
-  padding: 0.44rem 0.85rem;
-  margin-bottom: 0.6rem;
-  border-radius: 8px;
-  background: rgba(235, 217, 180, 0.36);
-  border: 1px solid rgba(168, 126, 56, 0.3);
-  font-size: 0.74rem;
-  line-height: 1.38;
+  gap: 0.16rem;
+  padding: 0.44rem 0.4rem;
+  margin-bottom: 0.52rem;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.quick-schedule-pill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 126, 56, 0.45), transparent);
 }
 
 .quick-schedule-item {
@@ -654,11 +798,30 @@ body {
 
 /* Open hairline countdown */
 .countdown-grid {
+  position: relative;
   gap: 0;
-  border-top: 1px solid rgba(168, 126, 56, 0.35);
-  border-bottom: 1px solid rgba(168, 126, 56, 0.35);
-  padding-block: 0.42rem;
+  border-top: 0;
+  border-bottom: 0;
+  padding-block: 0.44rem;
   margin-bottom: 0.72rem;
+}
+
+.countdown-grid::before,
+.countdown-grid::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 126, 56, 0.45), transparent);
+}
+
+.countdown-grid::before {
+  top: 0;
+}
+
+.countdown-grid::after {
+  bottom: 0;
 }
 
 .countdown-box {
@@ -727,9 +890,7 @@ body {
   margin-inline: auto;
   padding: 0.42rem;
   border-radius: 22px;
-  background: rgba(255, 253, 248, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 253, 248, 0.96);
   border: 1px solid rgba(181, 136, 51, 0.46);
   box-shadow: 0 24px 56px -30px rgba(84, 21, 29, 0.2);
 }
@@ -982,7 +1143,7 @@ body {
   width: clamp(138px, 16vw, 224px);
   height: auto;
   pointer-events: none;
-  filter: drop-shadow(0 12px 24px rgba(84, 48, 36, 0.14));
+  will-change: transform;
   animation: angel-hover 5.4s ease-in-out infinite;
 }
 
@@ -1014,6 +1175,7 @@ body {
   z-index: 20;
   pointer-events: none;
   overflow: hidden;
+  contain: layout style paint;
 }
 
 .rose-petal {

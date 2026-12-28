@@ -14,8 +14,8 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=19" />
-  <link rel="stylesheet" href="theme.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="theme.css?v=27" />
 </head>
 <body class="gate-locked">
   <!-- Ambient floating sage leaves, magnolia petals, and gold motes -->
@@ -291,57 +291,62 @@
               <span class="roller-finial roller-finial-right"></span>
             </div>
 
-            <!-- Unrolling aged parchment body -->
+            <!-- Unrolling aged parchment body (GPU-composited double-transform curtain) -->
             <div class="scroll-body-wrap">
-              <div class="scroll-parchment-sheet">
-                <div class="reveal-card-inner">
-                  <p class="reveal-kicker">Your Company Is Awaited</p>
+              <div class="scroll-shadow-layer" aria-hidden="true"></div>
+              <div class="scroll-clip">
+                <div class="scroll-mask">
+                  <div class="scroll-parchment-sheet">
+                    <div class="reveal-card-inner">
+                      <p class="reveal-kicker">Your Company Is Awaited</p>
 
-                  <div class="reveal-date-row">
-                    <span id="card-date-day" class="reveal-date-part">29</span>
-                    <span class="reveal-date-sep" aria-hidden="true">|</span>
-                    <span id="card-date-month" class="reveal-date-part">JANUARY</span>
-                    <span class="reveal-date-sep" aria-hidden="true">|</span>
-                    <span id="card-date-year" class="reveal-date-part">2027</span>
-                  </div>
+                      <div class="reveal-date-row">
+                        <span id="card-date-day" class="reveal-date-part">29</span>
+                        <span class="reveal-date-sep" aria-hidden="true">|</span>
+                        <span id="card-date-month" class="reveal-date-part">JANUARY</span>
+                        <span class="reveal-date-sep" aria-hidden="true">|</span>
+                        <span id="card-date-year" class="reveal-date-part">2027</span>
+                      </div>
 
-                  <p id="card-time-text" class="reveal-time">At 7:00 PM onwards</p>
+                      <p id="card-time-text" class="reveal-time">At 7:00 PM onwards</p>
 
-                  <div class="reveal-venue">
-                    <strong id="card-venue-name">Shree Lakshmi Vatika Marriage Garden</strong>
-                    <span id="card-venue-address">Pakka Talab, Purbia Tola, Etawah, UP 206001</span>
-                  </div>
+                      <div class="reveal-venue">
+                        <strong id="card-venue-name">Shree Lakshmi Vatika Marriage Garden</strong>
+                        <span id="card-venue-address">Pakka Talab, Purbia Tola, Etawah, UP 206001</span>
+                      </div>
 
-                  <div id="hero-quick-schedule" class="quick-schedule-pill">
-                    <!-- Populated from data.js -->
-                  </div>
+                      <div id="hero-quick-schedule" class="quick-schedule-pill">
+                        <!-- Populated from data.js -->
+                      </div>
 
-                  <div id="countdown" class="countdown-grid" role="timer" aria-label="Countdown to the celebration">
-                    <div class="countdown-box">
-                      <span id="cd-days" class="countdown-num">00</span>
-                      <span id="cd-days-label" class="countdown-label">Days</span>
+                      <div id="countdown" class="countdown-grid" role="timer" aria-label="Countdown to the celebration">
+                        <div class="countdown-box">
+                          <span id="cd-days" class="countdown-num">00</span>
+                          <span id="cd-days-label" class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-box">
+                          <span id="cd-hours" class="countdown-num">00</span>
+                          <span id="cd-hours-label" class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-box">
+                          <span id="cd-mins" class="countdown-num">00</span>
+                          <span id="cd-mins-label" class="countdown-label">Mins</span>
+                        </div>
+                        <div class="countdown-box">
+                          <span id="cd-secs" class="countdown-num">00</span>
+                          <span id="cd-secs-label" class="countdown-label">Secs</span>
+                        </div>
+                      </div>
+                      <p id="countdown-done" class="countdown-done" hidden></p>
+
+                      <a href="#events" id="explore-btn" class="btn btn-primary reveal-cta">
+                        <span>Explore Celebrations</span>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
+                      </a>
                     </div>
-                    <div class="countdown-box">
-                      <span id="cd-hours" class="countdown-num">00</span>
-                      <span id="cd-hours-label" class="countdown-label">Hours</span>
-                    </div>
-                    <div class="countdown-box">
-                      <span id="cd-mins" class="countdown-num">00</span>
-                      <span id="cd-mins-label" class="countdown-label">Mins</span>
-                    </div>
-                    <div class="countdown-box">
-                      <span id="cd-secs" class="countdown-num">00</span>
-                      <span id="cd-secs-label" class="countdown-label">Secs</span>
-                    </div>
                   </div>
-                  <p id="countdown-done" class="countdown-done" hidden></p>
-
-                  <a href="#events" id="explore-btn" class="btn btn-primary reveal-cta">
-                    <span>Explore Celebrations</span>
-                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  </a>
                 </div>
               </div>
 
@@ -646,6 +651,6 @@
 
   <!-- Single data file + lightweight vanilla JS -->
   <script src="data.js?v=20"></script>
-  <script src="script.js?v=23"></script>
+  <script src="script.js?v=24"></script>
 </body>
 </html>

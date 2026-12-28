@@ -128,7 +128,14 @@
     const navEl = $("#header-nav");
     if (navEl && Array.isArray(data.nav?.links)) {
       navEl.innerHTML = "";
-      data.nav.links.forEach((link) => {
+      data.nav.links.forEach((link, idx) => {
+        if (idx > 0) {
+          const sep = document.createElement("span");
+          sep.className = "nav-ornament";
+          sep.setAttribute("aria-hidden", "true");
+          sep.textContent = "✦";
+          navEl.appendChild(sep);
+        }
         const a = document.createElement("a");
         a.href = link.href;
         a.textContent = link.label;
@@ -454,7 +461,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Smooth 60fps Scroll-Driven Parallax with Exponential Damping (Lerp)
+     5. Frame-Rate-Independent Scroll-Driven Parallax (dt-Normalized Lerp)
      ------------------------------------------------------------------------ */
   const parallaxStage = $("#hero");
   const siteHeader = $("#site-header");
@@ -464,46 +471,58 @@
   let targetProgress = 0;
   let currentProgress = 0;
   let rafId = null;
+  let lastFrameTime = 0;
+
+  function smoothstep(edge0, edge1, x) {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
 
   function applyProgress(progress) {
-    // Smoothstep easing so the couple glides together gracefully and settles gently
-    const rawMeet = Math.max(0, Math.min(1, progress / 0.56));
-    const meetEase = rawMeet * rawMeet * (3 - 2 * rawMeet);
-    const rawRing = Math.max(0, Math.min(1, (progress - 0.42) / 0.22));
-    const ringEase = rawRing * rawRing * (3 - 2 * rawRing);
-    // Scroll paper unroll: starts rolled at 0.20, unrolls smoothly to 1.0 by 0.62
-    const rawUnroll = Math.max(0, Math.min(1, (progress - 0.20) / 0.42));
-    const unrollEase = rawUnroll * rawUnroll * (3 - 2 * rawUnroll);
+    // S-curve easings so every stage motion accelerates & settles organically
+    const meetEase = smoothstep(0, 0.58, progress);
+    const ringEase = smoothstep(0.42, 0.64, progress);
+    const introEase = 1 - smoothstep(0, 0.34, progress);
+    const appearEase = smoothstep(0.14, 0.28, progress);
+    const unrollEase = smoothstep(0.20, 0.64, progress);
 
     const rootStyle = document.documentElement.style;
     rootStyle.setProperty("--scroll-p", progress.toFixed(4));
     rootStyle.setProperty("--meet-eased", meetEase.toFixed(4));
     rootStyle.setProperty("--ring-eased", ringEase.toFixed(4));
+    rootStyle.setProperty("--intro-eased", introEase.toFixed(4));
+    rootStyle.setProperty("--appear-eased", appearEase.toFixed(4));
     rootStyle.setProperty("--unroll-eased", unrollEase.toFixed(4));
 
     if (siteHeader) {
-      siteHeader.classList.toggle("is-scrolled", progress > 0.22 || window.scrollY > 140);
+      siteHeader.classList.toggle("is-scrolled", progress > 0.14 || window.scrollY > 90);
     }
     if (introPhase) {
-      introPhase.classList.toggle("is-inactive", progress > 0.36);
+      introPhase.classList.toggle("is-inactive", progress > 0.28);
     }
     if (revealPhase) {
       revealPhase.classList.toggle("is-active", progress > 0.42);
     }
   }
 
-  function stepParallax() {
+  function stepParallax(now) {
     rafId = null;
     if (!parallaxStage || reducedMotionQuery.matches) return;
 
+    const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 1 / 60;
+    lastFrameTime = now;
+
     const diff = targetProgress - currentProgress;
-    if (Math.abs(diff) < 0.0005) {
+    if (Math.abs(diff) < 0.00035) {
       currentProgress = targetProgress;
+      lastFrameTime = 0;
       applyProgress(currentProgress);
       return;
     }
 
-    currentProgress += diff * 0.22;
+    // Consistent exponential inertia across 60Hz, 120Hz, and 144Hz displays
+    const damp = 1 - Math.exp(-15 * dt);
+    currentProgress += diff * damp;
     applyProgress(currentProgress);
     rafId = window.requestAnimationFrame(stepParallax);
   }
@@ -516,12 +535,18 @@
     targetProgress = Math.max(0, Math.min(1, raw));
 
     if (immediate) {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastFrameTime = 0;
       currentProgress = targetProgress;
       applyProgress(currentProgress);
       return;
     }
 
     if (!rafId) {
+      lastFrameTime = 0;
       rafId = window.requestAnimationFrame(stepParallax);
     }
   }
@@ -628,7 +653,7 @@
     const flowEl = layer.parentElement;
     const leftAngel = $(".angel-left");
     const rightAngel = $(".angel-right");
-    const count = window.innerWidth < 640 ? 28 : 42;
+    const count = window.innerWidth < 640 ? 20 : 30;
     layer.innerHTML = "";
 
     const petals = [];
