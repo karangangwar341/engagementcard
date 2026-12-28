@@ -390,6 +390,9 @@ body {
 }
 
 .hero-eyebrow {
+  font-family: var(--font-royal);
+  font-size: clamp(0.9rem, 2.2vw, 1.08rem);
+  font-weight: 600;
   color: var(--olive-primary);
   letter-spacing: 0.2em;
   text-shadow: 0 1px 14px rgba(255, 253, 246, 0.96);
@@ -1007,6 +1010,18 @@ body {
 
 /* Mobile adjustments */
 @media (max-width: 639px) {
+  :root {
+    --header-h: 0px;
+  }
+
+  .site-header {
+    display: none;
+  }
+
+  .parallax-stage {
+    margin-top: 0;
+  }
+
   .angel-figure {
     top: 14px;
     width: 94px;
