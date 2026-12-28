@@ -99,7 +99,7 @@ window.INVITATION_DATA = {
     cards: [
       {
         label: "With Blessings of Elders",
-        names: "Shri Ram Singh Verma & Smt. Nandkishori",
+        names: "Late Shri Ram Singh Verma & Late Smt. Nandkishori",
         relation: "Grandfather & Grandmother"
       },
       {
@@ -146,7 +146,7 @@ window.INVITATION_DATA = {
       {
         id: "engagement",
         dayTag: "Evening Celebration",
-        title: "Bariksha & Engagement Ceremony",
+        title: "Engagement Ceremony",
         description: "An evening of ring exchange, joyful music, warm hospitality, and heartfelt blessings as we celebrate together.",
         dateLabel: "Friday, 29 January 2027",
         timeLabel: "7:00 PM onwards",
