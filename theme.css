@@ -1,0 +1,1095 @@
+/* ==========================================================================
+   CALM INDIAN THEME + ELEGANT WATERCOLOR FLORAL GATE & VIVID SCENERY
+   ========================================================================== */
+
+:root {
+  --parchment: #fbf7ee;
+  --parchment-light: #fffdf8;
+  --parchment-warm: #f3ead7;
+  --surface: #fffdf9;
+  --border: #dfcca6;
+  --border-soft: #ecdfc3;
+
+  --olive-dark: #352323;
+  --olive-primary: #6d1f28;
+  --olive-muted: #6c504f;
+
+  --sage-dark: #54151d;
+  --sage-primary: #7a242f;
+  --sage-light: #a8545b;
+  --sage-mist: #d8c29a;
+
+  --gold-accent: #b58833;
+  --slate-accent: #5a3838;
+}
+
+body {
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 251, 240, 0.95) 0%, transparent 65%),
+    radial-gradient(ellipse at 18% 45%, rgba(235, 214, 174, 0.22) 0%, transparent 55%),
+    linear-gradient(180deg, #fbf7ee 0%, #f7f0e0 55%, #fbf7ee 100%) !important;
+  color: var(--olive-dark);
+}
+
+/* --------------------------------------------------------------------------
+   1. LESS CLUTTER ON MAIN PAGE (keep hand-painted watercolor corner florals!)
+   -------------------------------------------------------------------------- */
+.ambient-petals,
+#hero-blessing-pill,
+#header-cta,
+.ridge-divider,
+.layer-clouds-far {
+  display: none !important;
+}
+
+.hero-foliage-pos {
+  top: var(--header-h);
+  width: clamp(160px, 21vw, 310px);
+}
+
+/* --------------------------------------------------------------------------
+   2. PRIMARY BUTTONS & ACCENTS
+   -------------------------------------------------------------------------- */
+.btn-primary {
+  background: linear-gradient(135deg, #7d2530 0%, #58151d 100%);
+  color: #fffdf7;
+  border: 1px solid rgba(212, 175, 102, 0.45);
+  box-shadow: 0 10px 24px -12px rgba(94, 24, 33, 0.52);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #691d27 0%, #481017 100%);
+  box-shadow: 0 12px 28px -10px rgba(84, 21, 29, 0.6);
+}
+
+.btn-outline {
+  background: rgba(255, 253, 248, 0.88);
+  color: var(--olive-primary);
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold-accent);
+  background: #fffdf9;
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER
+   -------------------------------------------------------------------------- */
+.site-header {
+  background: rgba(251, 247, 238, 0.86);
+  border-bottom: 1px solid rgba(223, 204, 166, 0.65);
+}
+
+/* Hide repeated couple name in header on initial load; reveal smoothly on scroll */
+.brand-wordmark {
+  color: var(--olive-primary);
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.site-header.is-scrolled .brand-wordmark {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+/* --------------------------------------------------------------------------
+   4. ELEGANT REFERENCE-STYLE FOLDED FLORAL ENTRANCE GATE
+   -------------------------------------------------------------------------- */
+.gate-panel {
+  background-color: #faf6ed;
+  background-image: url("images/gate-floral-bg.jpg?v=1");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Split the floral stationery painting seamlessly across left & right fold halves */
+.gate-panel-left {
+  background-position: left center;
+  border-right: 1px solid rgba(181, 136, 51, 0.28);
+  box-shadow: 8px 0 32px rgba(72, 48, 36, 0.14);
+}
+
+.gate-panel-right {
+  background-position: right center;
+  border-left: 1px solid rgba(181, 136, 51, 0.28);
+  box-shadow: -8px 0 32px rgba(72, 48, 36, 0.14);
+}
+
+.gate-panel-frame {
+  inset: clamp(12px, 2.2vw, 22px);
+  border: 1px solid rgba(196, 154, 92, 0.42);
+}
+
+.gate-foliage {
+  display: none;
+}
+
+/* Soft dusty-rose silk satin ribbon with delicate stitched gold edges */
+.gate-ribbon {
+  height: 36px;
+  background: linear-gradient(
+    180deg,
+    #dab2b4 0%,
+    #c69396 42%,
+    #b37e82 54%,
+    #cfa0a3 100%
+  );
+  border-top: 1px dashed rgba(255, 249, 242, 0.78);
+  border-bottom: 1px dashed rgba(255, 249, 242, 0.78);
+  box-shadow:
+    0 8px 22px rgba(92, 54, 56, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.gate-content {
+  padding: clamp(1rem, 2.6vh, 1.85rem) 1.25rem;
+}
+
+.gate-top {
+  padding-bottom: clamp(2.1rem, 5.2vh, 3.3rem);
+}
+
+.gate-bottom {
+  padding-top: clamp(2.6rem, 6vh, 3.9rem);
+}
+
+.gate-blessing {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.84rem, 1.8vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #7d5a58;
+}
+
+.gate-shlok {
+  margin: 0 0 0.55rem;
+  max-width: 44ch;
+  font-size: clamp(0.8rem, 1.7vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #755b52;
+}
+
+/* Regal uppercase serif couple names + sweeping antique-gold script "&" */
+.gate-names {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12em 0.34em;
+  font-family: var(--font-royal);
+  font-size: clamp(2.25rem, 6.2vw, 3.55rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: #4b2d2c;
+  text-shadow: 0 2px 16px rgba(255, 252, 246, 0.92);
+  padding-bottom: 0;
+}
+
+.gate-amp {
+  font-family: var(--font-script);
+  font-size: 1.38em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #b78d43;
+  margin-inline: 0.04em;
+  transform: translateY(0.05em);
+}
+
+.gate-subtitle {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.6vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7d5a58;
+}
+
+/* Sculpted silk satin bow with delicate central gold monogram clasp */
+.gate-seal-btn {
+  width: 196px;
+  height: 92px;
+}
+
+.seal-bow {
+  top: 44%;
+  width: 82px;
+  height: 52px;
+  border: 1.5px solid rgba(212, 180, 122, 0.85);
+  background: linear-gradient(
+    155deg,
+    #e2bcbe 0%,
+    #ca9699 38%,
+    #b27c80 78%,
+    #ca999c 100%
+  );
+  box-shadow:
+    inset 0 2px 7px rgba(255, 246, 244, 0.65),
+    inset 0 -3px 8px rgba(124, 68, 72, 0.25),
+    0 8px 20px rgba(84, 48, 50, 0.24);
+}
+
+.seal-bow-left {
+  right: 52%;
+  transform: translateY(-50%) rotate(-9deg);
+  border-radius: 56% 18% 22% 56% / 50% 42% 46% 50%;
+}
+
+.seal-bow-right {
+  left: 52%;
+  transform: translateY(-50%) rotate(9deg);
+  border-radius: 18% 56% 56% 22% / 42% 50% 50% 46%;
+}
+
+.seal-tail {
+  top: 44px;
+  width: 24px;
+  height: 62px;
+  border-inline: 1px solid rgba(212, 180, 122, 0.6);
+  background: linear-gradient(180deg, #b57e82 0%, #d4a4a7 65%, #e2babe 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 6px 14px rgba(84, 48, 50, 0.2);
+}
+
+.seal-tail-left {
+  left: 68px;
+  transform: rotate(26deg);
+}
+
+.seal-tail-right {
+  right: 68px;
+  transform: rotate(-26deg);
+}
+
+/* Jewel-like petite central clasp so the sculpted silk bow shines */
+.seal-medallion {
+  width: 34px;
+  height: 34px;
+  margin-top: -8px;
+  background: radial-gradient(circle at 32% 28%, #f7e4b2 0%, #c89f51 64%, #9e752c 100%);
+  border: 1.5px solid #fff6dc;
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.7),
+    0 4px 12px rgba(72, 46, 22, 0.34);
+}
+
+.seal-monogram {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #4b2d2c;
+}
+
+/* Minimalist ivory pill CTA matching reference "TAP THE BOW TO UNTIE" */
+.gate-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.72rem 1.75rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1px solid rgba(206, 178, 130, 0.72);
+  box-shadow: 0 12px 28px -12px rgba(84, 48, 50, 0.24);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #5b3a38;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.gate-pill-cta:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px -12px rgba(84, 48, 50, 0.32);
+}
+
+.gate-pill-cta:active {
+  transform: scale(0.97);
+}
+
+.gate-pill-cta:focus-visible {
+  outline: 2px solid var(--olive-primary);
+  outline-offset: 3px;
+}
+
+.gate-pill-sparkle {
+  width: 14px;
+  height: 14px;
+  color: #b78d43;
+}
+
+/* --------------------------------------------------------------------------
+   5. HEADER
+   -------------------------------------------------------------------------- */
+.header-nav a {
+  color: var(--olive-muted);
+}
+
+.header-nav a::after {
+  background: var(--gold-accent);
+}
+
+.header-nav a:hover,
+.header-nav a:focus-visible {
+  color: var(--olive-primary);
+}
+
+/* --------------------------------------------------------------------------
+   6. HERO: FULL VIVID WATERCOLOR SKY, MOUNTAINS & COUPLE (ZERO WASHOUT!)
+   -------------------------------------------------------------------------- */
+.sky-wash {
+  background: linear-gradient(
+    180deg,
+    #9ec4d1 0%,
+    #bcd7dd 26%,
+    #e2ece4 54%,
+    #f9efd4 78%,
+    #fbf7ee 100%
+  );
+}
+
+.sky-sun-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 212, 0.88) 0%,
+    rgba(255, 236, 179, 0.42) 38%,
+    transparent 70%
+  );
+}
+
+/* Restore full crisp natural painting vibrancy (no dull grey fade!) */
+.layer-clouds-near {
+  opacity: 0.76;
+  filter: none;
+}
+
+.layer-mountains-far,
+.layer-mountains-mid,
+.layer-meadow {
+  opacity: 1;
+  filter: none;
+}
+
+.hero-phase-intro {
+  top: max(calc(var(--header-h) + 1.85rem), 11vh);
+}
+
+.hero-eyebrow {
+  color: var(--olive-primary);
+  letter-spacing: 0.2em;
+  text-shadow: 0 1px 14px rgba(255, 253, 246, 0.96);
+}
+
+.hero-names {
+  font-size: clamp(3.4rem, 9.6vw, 5.65rem);
+  color: var(--olive-primary);
+  text-shadow:
+    0 2px 18px rgba(255, 253, 246, 0.98),
+    0 0 36px rgba(255, 252, 242, 0.88);
+}
+
+.hero-name-amp {
+  color: var(--gold-accent);
+}
+
+.hero-hindi-line {
+  margin: 0.15rem auto 0.45rem;
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+  font-weight: 600;
+  color: var(--olive-primary);
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 14px rgba(255, 253, 246, 0.98);
+}
+
+.hero-invitation {
+  margin-bottom: 0.7rem;
+  max-width: 44ch;
+  font-family: var(--font-royal);
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  line-height: 1.5;
+  color: #3f2323;
+  text-shadow: none;
+  background: transparent;
+}
+
+.scroll-prompt {
+  color: var(--olive-primary);
+  background: rgba(255, 253, 248, 0.92);
+  border-color: rgba(181, 136, 51, 0.45);
+}
+
+.sprig-petal-center {
+  fill: var(--gold-accent);
+  opacity: 0.88;
+}
+
+.sprig-petal-side {
+  fill: var(--olive-primary);
+  opacity: 0.72;
+}
+
+/* --------------------------------------------------------------------------
+   7. AUTHENTIC CUSPED INDIAN MANDAP STAGE ARCH & OPEN COUNTDOWN
+   -------------------------------------------------------------------------- */
+.hero-phase-reveal {
+  top: calc(var(--header-h) + 0.85rem);
+}
+
+.reveal-card {
+  position: relative;
+  width: min(500px, 100%);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 20px 38px rgba(72, 26, 30, 0.2));
+}
+
+.mandap-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mandap-fill {
+  fill: rgba(255, 253, 248, 0.95);
+}
+
+.mandap-outer-stroke {
+  fill: none;
+  stroke: rgba(181, 136, 51, 0.72);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.mandap-inner-stroke {
+  fill: none;
+  stroke: rgba(109, 31, 40, 0.24);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.mandap-pillar-line {
+  stroke: rgba(181, 136, 51, 0.45);
+  stroke-width: 1;
+}
+
+.reveal-card-inner {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.85rem, 6.4vh, 3.65rem) clamp(2.15rem, 5vw, 3.1rem) clamp(1.1rem, 2.2vh, 1.45rem);
+  border-radius: 0;
+  border: 0;
+}
+
+.reveal-kicker {
+  color: var(--gold-accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  margin-bottom: 0.24rem;
+}
+
+.reveal-date-row {
+  color: var(--olive-primary);
+  font-size: clamp(1.42rem, 3.3vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.reveal-date-sep {
+  color: var(--gold-accent);
+  opacity: 0.65;
+  font-weight: 400;
+}
+
+.reveal-time {
+  margin: 0.22rem 0 0.12rem;
+  font-size: clamp(0.98rem, 2vw, 1.1rem);
+  font-weight: 500;
+  color: var(--olive-dark);
+}
+
+.reveal-venue {
+  margin-bottom: 0.55rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--olive-muted);
+}
+
+.reveal-venue strong {
+  color: var(--olive-primary);
+}
+
+.quick-schedule-pill {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.44rem 0.85rem;
+  margin-bottom: 0.6rem;
+  border-radius: 10px;
+  background: rgba(243, 234, 215, 0.45);
+  border: 1px solid rgba(181, 136, 51, 0.26);
+  font-size: 0.74rem;
+  line-height: 1.38;
+}
+
+.quick-schedule-item {
+  justify-content: center;
+}
+
+.quick-schedule-item strong {
+  color: var(--olive-primary);
+  font-weight: 600;
+}
+
+/* Open hairline countdown */
+.countdown-grid {
+  gap: 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  padding-block: 0.42rem;
+  margin-bottom: 0.7rem;
+}
+
+.countdown-box {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.1rem 0.25rem;
+  position: relative;
+}
+
+.countdown-box + .countdown-box::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: var(--border);
+}
+
+.countdown-num {
+  color: var(--olive-primary);
+  font-size: clamp(1.3rem, 3vw, 1.72rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  color: var(--gold-accent);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+}
+
+.layer-couple-stage {
+  --couple-h: clamp(216px, 34.5vh, 296px);
+}
+
+/* --------------------------------------------------------------------------
+   8. OPEN SECTIONS & VIVID EVENT ARTWORK
+   -------------------------------------------------------------------------- */
+.section {
+  padding-block: clamp(4.25rem, 9.5vw, 7rem);
+}
+
+.section-eyebrow {
+  color: var(--gold-accent);
+}
+
+.section-title {
+  color: var(--olive-primary);
+}
+
+.blessings-shell {
+  position: relative;
+  z-index: 12;
+  max-width: 740px;
+  margin-inline: auto;
+  padding: 0.42rem;
+  border-radius: 22px;
+  background: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(181, 136, 51, 0.46);
+  box-shadow: 0 24px 56px -30px rgba(84, 21, 29, 0.2);
+}
+
+.blessings-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0.42rem;
+  border-radius: 16px;
+  border: 1px solid rgba(109, 31, 40, 0.16);
+  pointer-events: none;
+}
+
+.blessings-shell > .section-header {
+  padding-top: clamp(1.6rem, 3.8vw, 2.4rem);
+  margin-bottom: clamp(1.35rem, 3vw, 2rem);
+}
+
+.shell-glow {
+  display: none;
+}
+
+.blessings-grid {
+  position: relative;
+  gap: 1.5rem 0;
+  margin-bottom: 0;
+  padding-inline: clamp(0.75rem, 3vw, 1.75rem);
+}
+
+.blessing-card {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0.65rem 1.25rem;
+}
+
+.mini-label {
+  color: var(--gold-accent);
+  margin-bottom: 0.55rem;
+  letter-spacing: 0.22em;
+}
+
+.blessing-names {
+  color: var(--olive-primary);
+  font-size: clamp(1.24rem, 2.2vw, 1.44rem);
+  line-height: 1.38;
+}
+
+.blessing-name-line {
+  display: block;
+}
+
+.blessing-name-amp {
+  font-family: var(--font-script);
+  font-size: 1.22em;
+  font-weight: 400;
+  color: var(--gold-accent);
+  margin-right: 0.12em;
+}
+
+.blessing-relation {
+  margin-top: 0.42rem;
+  font-size: 1.02rem;
+  color: var(--olive-muted);
+}
+
+.blessings-awaiting {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: clamp(1.35rem, 3vw, 1.85rem) auto 0;
+  padding: 1.35rem clamp(1.25rem, 4vw, 2.25rem) clamp(1.8rem, 3.8vw, 2.35rem);
+}
+
+/* Single short centered antique-gold rule fading smoothly toward sides */
+.blessings-awaiting::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(181, 136, 51, 0.5), transparent);
+}
+
+.awaiting-grid {
+  grid-template-columns: 1fr !important;
+  max-width: 52ch;
+}
+
+.awaiting-col p {
+  font-family: var(--font-royal);
+  font-style: italic;
+  font-size: clamp(1.06rem, 2vw, 1.18rem);
+  color: var(--olive-dark);
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  /* Subtle vertical center hairline separating Elders & Parents on tablet/desktop */
+  .blessings-grid::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    bottom: 10%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(181, 136, 51, 0.48), transparent);
+  }
+}
+
+/* Declare elevation once (clean border + subtle resting lift, hover shadow on pointer devices) */
+.event-card {
+  position: relative;
+  z-index: 12;
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 12px 32px -24px rgba(84, 21, 29, 0.2);
+  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out), border-color 200ms ease;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(181, 136, 51, 0.72);
+  box-shadow: 0 22px 48px -26px rgba(84, 21, 29, 0.24);
+}
+
+/* Keep vivid event watercolor artwork un-muted */
+.event-img {
+  filter: none;
+}
+
+.event-tag {
+  background: rgba(255, 253, 248, 0.94);
+  border-color: rgba(181, 136, 51, 0.45);
+  color: var(--olive-primary);
+}
+
+.event-title {
+  color: var(--olive-primary);
+}
+
+.event-details-box {
+  background: rgba(243, 234, 215, 0.42);
+  border-color: var(--border-soft);
+}
+
+.event-meta-icon,
+.event-map-link {
+  color: var(--olive-primary);
+}
+
+.event-map-link:hover {
+  color: var(--gold-accent);
+}
+
+.site-footer {
+  background: linear-gradient(180deg, rgba(251, 247, 238, 0.4) 0%, rgba(243, 234, 215, 0.85) 100%);
+  border-top: 1px solid var(--border);
+}
+
+.footer-mountains {
+  opacity: 0.72;
+}
+
+.footer-ridge-back {
+  fill: rgba(216, 194, 154, 0.24);
+}
+
+.footer-ridge-front {
+  fill: rgba(181, 136, 51, 0.14);
+}
+
+/* Smoothly fade the bottom of the hero meadow into the ivory transition border */
+.stage-bottom-fade {
+  height: 86px;
+  background: linear-gradient(
+    to bottom,
+    rgba(251, 247, 238, 0) 0%,
+    rgba(251, 247, 238, 0.72) 56%,
+    var(--parchment) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   9. DEFINED FADING BORDER + UNCLIPPED ANGELS + HAND-SPAWNED PETALS + CARPET
+   -------------------------------------------------------------------------- */
+.lower-invitation-flow {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* Clear, defined double ornamental border that fades softly toward both edges */
+.border-transition-rule {
+  position: relative;
+  z-index: 15;
+  width: min(1160px, 94%);
+  margin: 0 auto;
+  padding-top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.border-rule-primary {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(181, 136, 51, 0.42) 16%,
+    rgba(109, 31, 40, 0.72) 50%,
+    rgba(181, 136, 51, 0.42) 84%,
+    transparent 100%
+  );
+}
+
+.border-rule-secondary {
+  display: block;
+  width: 74%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(181, 136, 51, 0.48) 28%,
+    rgba(181, 136, 51, 0.65) 50%,
+    rgba(181, 136, 51, 0.48) 72%,
+    transparent 100%
+  );
+}
+
+.angel-border {
+  position: relative;
+  z-index: 14;
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  height: 0;
+  pointer-events: none;
+}
+
+.angel-figure {
+  position: absolute;
+  top: 20px;
+  width: clamp(138px, 16vw, 224px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(84, 48, 36, 0.14));
+  animation: angel-hover 5.4s ease-in-out infinite;
+}
+
+.angel-left {
+  left: clamp(8px, 2.2vw, 34px);
+}
+
+.angel-right {
+  right: clamp(8px, 2.2vw, 34px);
+  transform: scaleX(-1);
+  animation-name: angel-hover-right;
+  animation-delay: -2.6s;
+}
+
+@keyframes angel-hover {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+@keyframes angel-hover-right {
+  0%, 100% { transform: scaleX(-1) translate3d(0, 0, 0); }
+  50% { transform: scaleX(-1) translate3d(0, -7px, 0); }
+}
+
+/* Rose petals float gracefully IN FRONT of cards down to the bottom petal bed (no abrupt card clipping!) */
+.rose-shower {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rose-petal {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: rose-petal-fall linear infinite;
+}
+
+@keyframes rose-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.65) rotate(0deg);
+  }
+  3.5% {
+    opacity: var(--petal-opacity, 0.85);
+    transform: translate3d(calc(var(--petal-drift, 60px) * 0.05), calc(var(--fall-dist, 1800px) * 0.03), 0) scale(0.82) rotate(18deg);
+  }
+  50% {
+    opacity: var(--petal-opacity, 0.82);
+    transform: translate3d(calc(var(--petal-drift, 60px) * 0.65 + var(--petal-sway, 18px)), calc(var(--fall-dist, 1800px) * 0.5), 0) scale(1) rotate(calc(var(--petal-rot, 240deg) * 0.5));
+  }
+  92% {
+    opacity: var(--petal-opacity, 0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift, 60px), var(--fall-dist, 1800px), 0) scale(0.95) rotate(var(--petal-rot, 240deg));
+  }
+}
+
+/* Collected rose-petal carpet across the full-bleed bottom of the invitation */
+.site-footer {
+  padding-top: 3.75rem;
+  padding-bottom: clamp(11.5rem, 21vw, 18.5rem);
+}
+
+.bottom-petal-bed {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 13;
+  pointer-events: none;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.bottom-petal-bed-img {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  max-height: clamp(110px, 13.5vw, 172px);
+  object-fit: cover;
+  object-position: center bottom;
+  margin-inline: auto;
+  filter: drop-shadow(0 -6px 18px rgba(109, 31, 40, 0.1));
+}
+
+.footer-wordmark {
+  color: var(--olive-primary);
+}
+
+.footer-amp {
+  color: var(--gold-accent);
+}
+
+@media (max-width: 1180px) {
+  .angel-figure {
+    top: 16px;
+    width: clamp(104px, 13.5vw, 156px);
+  }
+
+  .section-blessings {
+    padding-top: 12.25rem;
+  }
+
+  .site-footer {
+    padding-bottom: 13.5rem;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 639px) {
+  .angel-figure {
+    top: 14px;
+    width: 94px;
+  }
+
+  .angel-left {
+    left: 6px;
+  }
+
+  .angel-right {
+    right: 6px;
+  }
+
+  .section-blessings {
+    padding-top: 10rem;
+  }
+
+  /* Subtle short horizontal divider between stacked Elders & Parents on mobile */
+  .blessing-card + .blessing-card::before {
+    content: "";
+    position: absolute;
+    top: -0.75rem;
+    left: 24%;
+    right: 24%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(181, 136, 51, 0.42), transparent);
+  }
+
+  .bottom-petal-bed-img {
+    min-width: 480px;
+    max-height: 104px;
+  }
+
+  .site-footer {
+    padding-bottom: 10.25rem;
+  }
+
+  .hero-foliage-pos {
+    width: 104px;
+    top: var(--header-h);
+  }
+
+  .hero-phase-intro {
+    top: calc(var(--header-h) + 3.1rem);
+  }
+
+  .hero-phase-reveal {
+    top: calc(var(--header-h) + 1.15rem);
+  }
+
+  .layer-couple-stage {
+    --couple-h: clamp(228px, 34vh, 300px);
+  }
+
+  .reveal-card {
+    border-radius: 0;
+  }
+
+  .reveal-card-inner {
+    border-radius: 0;
+    padding: 4.5rem 1.45rem 1.05rem;
+  }
+
+  .reveal-kicker {
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+  }
+
+  .gate-seal-btn {
+    width: 176px;
+    height: 84px;
+  }
+
+  .seal-bow {
+    width: 74px;
+    height: 48px;
+  }
+
+  .seal-tail-left {
+    left: 60px;
+  }
+
+  .seal-tail-right {
+    right: 60px;
+  }
+}

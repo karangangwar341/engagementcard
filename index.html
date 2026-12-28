@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aman &amp; Deepali — Bariksha &amp; Engagement Invitation</title>
+  <meta name="description" content="With the blessings of our elders, join us for Aman &amp; Deepali's Bariksha and Engagement Ceremony on 29 January 2027." />
+
+  <!-- Editorial & Calligraphic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="theme.css?v=20" />
+</head>
+<body class="gate-locked">
+  <!-- Ambient floating sage leaves, magnolia petals, and gold motes -->
+  <div id="ambient-petals" class="ambient-petals" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. FOLDED-CARD ENTRANCE GATE (SILK RIBBON & WAX SEAL)
+       ===================================================================== -->
+  <div
+    id="invitation-gate"
+    class="invitation-gate"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Wedding Invitation Envelope Entrance"
+  >
+    <!-- Split left & right parchment panels -->
+    <div class="gate-panel gate-panel-left" aria-hidden="true">
+      <div class="gate-panel-frame"></div>
+      <img
+        class="gate-foliage gate-foliage-left js-floral-img"
+        src="images/floral-corner.png"
+        alt=""
+        loading="eager"
+      />
+    </div>
+    <div class="gate-panel gate-panel-right" aria-hidden="true">
+      <div class="gate-panel-frame"></div>
+      <img
+        class="gate-foliage gate-foliage-right js-floral-img"
+        src="images/floral-corner.png"
+        alt=""
+        loading="eager"
+      />
+    </div>
+
+    <!-- Center satin ribbon seam -->
+    <div class="gate-ribbon" aria-hidden="true"></div>
+
+    <!-- Gate foreground content: exact 3-row grid locks the silk bow dead-center on the ribbon -->
+    <div class="gate-content">
+      <div class="gate-top">
+        <p id="gate-blessing" class="gate-blessing shlok-text">॥ श्री गणेशाय नमः ॥</p>
+        <p id="gate-shlok" class="gate-shlok shlok-text">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
+        <h1 class="gate-names">
+          <span class="gate-name-word js-partner1">Aman</span>
+          <span class="gate-amp js-amp">&amp;</span>
+          <span class="gate-name-word js-partner2">Deepali</span>
+        </h1>
+        <p id="gate-subtitle" class="gate-subtitle">Bariksha &amp; Engagement · 29 January 2027</p>
+      </div>
+
+      <div class="gate-seal-wrap">
+        <button
+          id="gate-seal-btn"
+          class="gate-seal-btn"
+          type="button"
+          aria-label="Tap the bow to untie and open invitation"
+        >
+          <span class="seal-tail seal-tail-left" aria-hidden="true"></span>
+          <span class="seal-tail seal-tail-right" aria-hidden="true"></span>
+          <span class="seal-bow seal-bow-left" aria-hidden="true"></span>
+          <span class="seal-bow seal-bow-right" aria-hidden="true"></span>
+          <span class="seal-medallion">
+            <span id="gate-monogram" class="seal-monogram">A·D</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="gate-bottom">
+        <p id="gate-hint" class="gate-hint" hidden></p>
+        <button id="gate-open-btn" class="gate-pill-cta" type="button">
+          <svg class="gate-pill-sparkle" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+          <span id="gate-open-label">Tap the Bow to Untie</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. STICKY SINGLE-LINE NAVIGATION HEADER
+       ===================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-wordmark" aria-label="Back to top">
+        <span class="js-partner1">Aman</span>
+        <span class="brand-amp js-amp">&amp;</span>
+        <span class="js-partner2">Deepali</span>
+      </a>
+
+      <nav id="header-nav" class="header-nav" aria-label="Invitation sections">
+        <!-- Populated from data.js -->
+      </nav>
+
+      <a id="header-cta" href="#events" class="btn btn-primary btn-sm header-cta">Celebrations</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         3. SCROLL-DRIVEN PARALLAX STAGE (CLOUDS, MOUNTAINS, MEADOW & REVEAL)
+         =================================================================== -->
+    <section id="hero" class="parallax-stage" aria-label="Wedding Announcement and Details">
+      <div class="parallax-viewport">
+        <!-- Layer 1: Vivid sunlit celadon-blue sky to warm golden-cream horizon -->
+        <div class="p-layer layer-sky" aria-hidden="true">
+          <div class="sky-wash"></div>
+          <div class="sky-sun-glow"></div>
+        </div>
+
+        <!-- Layer 2: Realistic volumetric sunlit clouds drifting horizontally -->
+        <div class="p-layer layer-clouds-far" aria-hidden="true">
+          <img
+            class="cloud-img cloud-far-left js-cloud-left"
+            src="images/cloud-left.png"
+            alt=""
+            loading="eager"
+          />
+          <img
+            class="cloud-img cloud-far-right js-cloud-right"
+            src="images/cloud-right.png"
+            alt=""
+            loading="eager"
+          />
+        </div>
+
+        <!-- Layer 3: Realistic misty slate-teal alpine mountain range -->
+        <div class="p-layer layer-mountains-far" aria-hidden="true">
+          <img
+            class="mountain-img mountain-far-img js-mtn-far"
+            src="images/mountains-far.png"
+            alt=""
+            loading="eager"
+          />
+        </div>
+
+        <!-- Layer 4: Realistic sunlit emerald pine-forested foothills -->
+        <div class="p-layer layer-mountains-mid" aria-hidden="true">
+          <img
+            class="mountain-img mountain-mid-img js-mtn-mid"
+            src="images/mountains-mid.png"
+            alt=""
+            loading="eager"
+          />
+        </div>
+
+        <!-- Layer 5: Closer drifting cloud wisps parting outward like stage curtains -->
+        <div class="p-layer layer-clouds-near" aria-hidden="true">
+          <img
+            class="cloud-img cloud-near-left js-cloud-left"
+            src="images/cloud-left.png"
+            alt=""
+            loading="eager"
+          />
+          <img
+            class="cloud-img cloud-near-right js-cloud-right"
+            src="images/cloud-right.png"
+            alt=""
+            loading="eager"
+          />
+        </div>
+
+        <!-- Layer 6: Open wildflower meadow backdrop (empty center for moving couple) -->
+        <div class="p-layer layer-meadow" aria-hidden="true">
+          <img
+            class="couple-meadow-img js-meadow-img"
+            src="images/meadow-empty.png?v=4"
+            alt=""
+            loading="eager"
+          />
+        </div>
+
+        <!-- Layer 6.5: Scroll-driven couple gliding together to exchange the ring -->
+        <div class="p-layer layer-couple-stage" aria-hidden="true">
+          <div class="couple-stage-inner">
+            <img
+              class="couple-figure couple-groom js-groom-img"
+              src="images/groom-figure-indian.png?v=2"
+              alt=""
+              loading="eager"
+            />
+            <img
+              class="couple-figure couple-bride js-bride-img"
+              src="images/bride-figure-indian.png?v=2"
+              alt=""
+              loading="eager"
+            />
+            <!-- Subtle warm golden shimmer & delicate diamond glint when hands meet -->
+            <div class="ring-sparkle-wrap">
+              <div class="ring-glow-halo"></div>
+              <svg class="ring-glint-svg" viewBox="0 0 48 48" fill="none">
+                <path d="M24 3L27.2 20.8L45 24L27.2 27.2L24 45L20.8 27.2L3 24L20.8 20.8L24 3Z" fill="url(#sparkleGoldGrad)" />
+                <circle cx="24" cy="24" r="3.4" fill="#FFFFFF" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top left & right hand-painted watercolor floral garlands parting smoothly on scroll -->
+        <div class="hero-foliage-pos hero-foliage-pos-left" aria-hidden="true">
+          <img
+            class="hero-foliage hero-foliage-left js-floral-img"
+            src="images/floral-corner.png"
+            alt=""
+            loading="eager"
+          />
+        </div>
+        <div class="hero-foliage-pos hero-foliage-pos-right" aria-hidden="true">
+          <img
+            class="hero-foliage hero-foliage-right js-floral-img"
+            src="images/floral-corner.png"
+            alt=""
+            loading="eager"
+          />
+        </div>
+
+        <!-- Phase 1: Opening Hero Copy (visible immediately on load) -->
+        <div class="hero-phase hero-phase-intro">
+          <div id="hero-blessing-pill" class="blessing-pill">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 3c2.5 3.5 3.5 6.8 3.5 9.5a3.5 3.5 0 0 1-7 0C8.5 9.8 9.5 6.5 12 3Z" />
+              <path d="M12 12.5c3-1.8 6.4-2 9 0-1.6 3.5-4.8 5.2-9 5.2" />
+              <path d="M12 12.5c-3-1.8-6.4-2-9 0 1.6 3.5 4.8 5.2 9 5.2" />
+              <path d="M12 17.7V21" stroke-linecap="round" />
+            </svg>
+            <span id="hero-blessing-text" class="shlok-text">॥ श्री गणेशाय नमः ॥</span>
+          </div>
+
+          <p id="hero-eyebrow" class="hero-eyebrow">Shubh Bariksha &amp; Engagement</p>
+
+          <h2 class="hero-names">
+            <span class="hero-name-part js-partner1">Aman</span>
+            <span class="hero-name-amp js-amp">&amp;</span>
+            <span class="hero-name-part js-partner2">Deepali</span>
+          </h2>
+
+          <div class="botanical-divider" aria-hidden="true">
+            <span class="divider-line divider-line-left"></span>
+            <svg class="divider-sprig" viewBox="0 0 64 24" fill="none">
+              <path d="M6 12H24M40 12H58" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.55" />
+              <path class="sprig-petal-center" d="M32 4C34.2 7.2 35 10.2 35 12.6C35 14.3 33.7 15.6 32 15.6C30.3 15.6 29 14.3 29 12.6C29 10.2 29.8 7.2 32 4Z" />
+              <path class="sprig-petal-side" d="M32 12.5C35 10.6 38.6 10.4 41.2 12.2C39.2 15.2 35.8 16.5 32 16.3Z" />
+              <path class="sprig-petal-side" d="M32 12.5C29 10.6 25.4 10.4 22.8 12.2C24.8 15.2 28.2 16.5 32 16.3Z" />
+              <circle cx="32" cy="18.8" r="1.4" fill="currentColor" />
+            </svg>
+            <span class="divider-line divider-line-right"></span>
+          </div>
+
+          <p id="hero-shlok" class="hero-shlok hero-hindi-line shlok-text">
+            आपकी उपस्थिति प्रार्थनीय है
+          </p>
+
+          <p id="hero-invitation" class="hero-invitation">
+            With the blessings of our elders, we joyfully invite you to celebrate with us.
+          </p>
+
+          <a href="#hero-details-anchor" id="scroll-prompt" class="scroll-prompt">
+            <span id="scroll-prompt-text">Scroll to reveal details</span>
+            <svg class="scroll-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Phase 2: Revealed Details Card (authentic Indian Jharokha / Mandap Stage Arch) -->
+        <div class="hero-phase hero-phase-reveal" aria-live="polite">
+          <div class="reveal-card">
+            <svg class="mandap-arch-svg" viewBox="0 0 500 440" preserveAspectRatio="none" aria-hidden="true">
+              <!-- Soft translucent ivory mandap interior -->
+              <path
+                class="mandap-fill"
+                d="M20,436 L20,148 Q26,112 58,100 Q82,70 128,64 Q176,34 250,18 Q324,34 372,64 Q418,70 442,100 Q474,112 480,148 L480,436 Q480,438 476,438 L24,438 Q20,438 20,436 Z"
+              />
+              <!-- Outer antique-gold scalloped Jharokha arch & mandap pillars -->
+              <path
+                class="mandap-outer-stroke"
+                d="M14,436 L14,424 L20,424 L20,152 L14,148 L22,144 Q28,110 58,98 Q84,68 128,62 Q176,32 250,16 Q324,32 372,62 Q416,68 442,98 Q472,110 478,144 L486,148 L480,152 L480,424 L486,424 L486,436 Z"
+              />
+              <!-- Inner maroon scalloped arch hairline & pillar inner line -->
+              <path
+                class="mandap-inner-stroke"
+                d="M29,424 L29,154 Q36,120 64,108 Q90,80 132,74 Q180,44 250,28 Q320,44 368,74 Q410,80 436,108 Q464,120 471,154 L471,424 Z"
+              />
+              <!-- Subtle vertical pillar detail lines -->
+              <line x1="20" y1="152" x2="20" y2="424" class="mandap-pillar-line" />
+              <line x1="480" y1="152" x2="480" y2="424" class="mandap-pillar-line" />
+              <!-- Antique-gold kalash / lotus finial at arch peak -->
+              <path d="M250,2 L254,10 L250,16 L246,10 Z" fill="#B58833" />
+              <circle cx="250" cy="17" r="2.6" fill="#6D1F28" stroke="#B58833" stroke-width="1" />
+            </svg>
+            <div class="reveal-card-inner">
+              <p class="reveal-kicker">Your Company Is Awaited</p>
+
+              <div class="reveal-date-row">
+                <span id="card-date-day" class="reveal-date-part">29</span>
+                <span class="reveal-date-sep" aria-hidden="true">|</span>
+                <span id="card-date-month" class="reveal-date-part">JANUARY</span>
+                <span class="reveal-date-sep" aria-hidden="true">|</span>
+                <span id="card-date-year" class="reveal-date-part">2027</span>
+              </div>
+
+              <p id="card-time-text" class="reveal-time">At 7:00 PM onwards</p>
+
+              <div class="reveal-venue">
+                <strong id="card-venue-name">Shree Lakshmi Vatika Marriage Garden</strong>
+                <span id="card-venue-address">Pakka Talab, Purbia Tola, Etawah, UP 206001</span>
+              </div>
+
+              <div id="hero-quick-schedule" class="quick-schedule-pill">
+                <!-- Populated from data.js -->
+              </div>
+
+              <div id="countdown" class="countdown-grid" role="timer" aria-label="Countdown to the celebration">
+                <div class="countdown-box">
+                  <span id="cd-days" class="countdown-num">00</span>
+                  <span id="cd-days-label" class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-box">
+                  <span id="cd-hours" class="countdown-num">00</span>
+                  <span id="cd-hours-label" class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-box">
+                  <span id="cd-mins" class="countdown-num">00</span>
+                  <span id="cd-mins-label" class="countdown-label">Mins</span>
+                </div>
+                <div class="countdown-box">
+                  <span id="cd-secs" class="countdown-num">00</span>
+                  <span id="cd-secs-label" class="countdown-label">Secs</span>
+                </div>
+              </div>
+              <p id="countdown-done" class="countdown-done" hidden></p>
+
+              <a href="#events" id="explore-btn" class="btn btn-primary reveal-cta">
+                <span>Explore Celebrations</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom mist fade into parchment body -->
+        <div class="stage-bottom-fade" aria-hidden="true"></div>
+      </div>
+
+      <!-- Anchor marker for the reveal scroll position -->
+      <div id="hero-details-anchor" class="hero-details-anchor" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===================================================================
+         LOWER INVITATION FLOW: ANGEL BORDER -> BLESSINGS -> EVENTS -> PETAL BED
+         =================================================================== -->
+    <div class="lower-invitation-flow">
+      <!-- Clear defined transition border fading gracefully at both sides -->
+      <div class="border-transition-rule" aria-hidden="true">
+        <span class="border-rule-primary"></span>
+        <span class="border-rule-secondary"></span>
+      </div>
+
+      <!-- Hovering Angels below the border showering rose petals from their hands -->
+      <div id="angel-border" class="angel-border" aria-hidden="true">
+        <img
+          class="angel-figure angel-left js-angel-img"
+          src="images/angel-petals.png?v=1"
+          alt=""
+          loading="eager"
+        />
+        <img
+          class="angel-figure angel-right js-angel-img"
+          src="images/angel-petals.png?v=1"
+          alt=""
+          loading="eager"
+        />
+      </div>
+
+      <!-- Continuous soft rose-petal shower drifting from the angels down to the bottom -->
+      <div id="rose-shower" class="rose-shower" aria-hidden="true"></div>
+
+    <!-- ===================================================================
+         4. FAMILY BLESSINGS SECTION
+         =================================================================== -->
+    <section id="blessings" class="section section-blessings">
+      <div class="container">
+        <div class="blessings-shell reveal-on-scroll">
+          <div class="shell-glow shell-glow-top" aria-hidden="true"></div>
+          <div class="shell-glow shell-glow-bottom" aria-hidden="true"></div>
+
+          <div class="section-header">
+            <p id="blessings-eyebrow" class="section-eyebrow">With Infinite Love &amp; Blessings</p>
+            <h3 id="blessings-heading" class="section-title">Our Families</h3>
+            <p id="blessings-shlok" class="section-shlok shlok-text" hidden></p>
+            <div class="botanical-divider" aria-hidden="true">
+              <span class="divider-line divider-line-left"></span>
+              <svg class="divider-sprig" viewBox="0 0 64 24" fill="none">
+                <path d="M6 12H24M40 12H58" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.55" />
+                <path class="sprig-petal-center" d="M32 4C34.2 7.2 35 10.2 35 12.6C35 14.3 33.7 15.6 32 15.6C30.3 15.6 29 14.3 29 12.6C29 10.2 29.8 7.2 32 4Z" />
+                <path class="sprig-petal-side" d="M32 12.5C35 10.6 38.6 10.4 41.2 12.2C39.2 15.2 35.8 16.5 32 16.3Z" />
+                <path class="sprig-petal-side" d="M32 12.5C29 10.6 25.4 10.4 22.8 12.2C24.8 15.2 28.2 16.5 32 16.3Z" />
+                <circle cx="32" cy="18.8" r="1.4" fill="currentColor" />
+              </svg>
+              <span class="divider-line divider-line-right"></span>
+            </div>
+          </div>
+
+          <div id="blessings-grid" class="blessings-grid">
+            <!-- Populated from data.js -->
+          </div>
+
+          <div class="blessings-awaiting">
+            <p id="blessings-awaiting-heading" class="mini-label">Awaiting Your Warm Presence</p>
+            <div id="blessings-awaiting-grid" class="awaiting-grid">
+              <!-- Populated from data.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle misty mountain ridge divider between Blessings and Events -->
+    <div class="ridge-divider" aria-hidden="true">
+      <svg class="ridge-divider-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,78 C210,28 420,98 690,48 C960,2 1210,72 1440,36 L1440,120 L0,120 Z" fill="rgba(184,194,177,0.22)" />
+        <path d="M0,96 C260,62 520,108 820,70 C1080,38 1280,88 1440,68 L1440,120 L0,120 Z" fill="rgba(138,164,123,0.13)" />
+      </svg>
+    </div>
+
+    <!-- ===================================================================
+         5. AUSPICIOUS CELEBRATIONS / EVENTS SECTION
+         =================================================================== -->
+    <section id="events" class="section section-events">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <h3 id="events-heading" class="section-title">Auspicious Celebrations</h3>
+          <p id="events-shlok" class="section-shlok shlok-text" hidden></p>
+          <div class="botanical-divider" aria-hidden="true">
+            <span class="divider-line divider-line-left"></span>
+            <svg class="divider-sprig" viewBox="0 0 64 24" fill="none">
+              <path d="M6 12H24M40 12H58" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.55" />
+              <path class="sprig-petal-center" d="M32 4C34.2 7.2 35 10.2 35 12.6C35 14.3 33.7 15.6 32 15.6C30.3 15.6 29 14.3 29 12.6C29 10.2 29.8 7.2 32 4Z" />
+              <path class="sprig-petal-side" d="M32 12.5C35 10.6 38.6 10.4 41.2 12.2C39.2 15.2 35.8 16.5 32 16.3Z" />
+              <path class="sprig-petal-side" d="M32 12.5C29 10.6 25.4 10.4 22.8 12.2C24.8 15.2 28.2 16.5 32 16.3Z" />
+              <circle cx="32" cy="18.8" r="1.4" fill="currentColor" />
+            </svg>
+            <span class="divider-line divider-line-right"></span>
+          </div>
+          <p id="events-subtitle" class="section-subtitle">
+            Two serene days of blessings, laughter, and garden festivities.
+          </p>
+        </div>
+
+        <div id="events-grid" class="events-grid">
+          <!-- Populated from data.js -->
+        </div>
+      </div>
+    </section>
+
+  <!-- =====================================================================
+       6. FOOTER WITH COLLECTED ROSE PETALS
+       ===================================================================== -->
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-mountains" aria-hidden="true">
+      <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path class="footer-ridge-back" d="M0,74 C180,28 380,82 610,44 C870,4 1140,68 1440,34 L1440,110 L0,110 Z" />
+        <path class="footer-ridge-front" d="M0,92 C240,56 480,98 760,64 C1020,32 1260,78 1440,58 L1440,110 L0,110 Z" />
+      </svg>
+    </div>
+
+    <div class="footer-inner">
+      <p id="footer-shlok" class="footer-shlok shlok-text" hidden></p>
+      <p class="footer-wordmark">
+        <span class="js-partner1">Aman</span>
+        <span class="footer-amp js-amp">&amp;</span>
+        <span class="js-partner2">Deepali</span>
+      </p>
+      <p id="footer-date-line" class="footer-date">29 January 2027 · Made With Love</p>
+
+      <button id="replay-gate-btn" type="button" class="btn btn-outline btn-sm footer-replay">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span id="footer-replay-label">Replay Entrance</span>
+      </button>
+    </div>
+
+    <!-- Collected rose petals gathered across the bottom of the invitation -->
+    <div class="bottom-petal-bed" aria-hidden="true">
+      <img
+        class="bottom-petal-bed-img js-petal-bed-img"
+        src="images/rose-petal-bed.png?v=2"
+        alt=""
+        loading="eager"
+      />
+    </div>
+  </footer>
+    </div><!-- /.lower-invitation-flow -->
+  </main>
+
+  <!-- Shared SVG gradients for clouds and misty watercolor mountains -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <linearGradient id="cloudGradSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FCFBF7" stop-opacity="0.92" />
+        <stop offset="68%" stop-color="#F1EFE6" stop-opacity="0.7" />
+        <stop offset="100%" stop-color="#E7E5DA" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="cloudGradCrisp" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFEFA" stop-opacity="0.96" />
+        <stop offset="62%" stop-color="#F4F2EA" stop-opacity="0.88" />
+        <stop offset="100%" stop-color="#EBE8DC" stop-opacity="0.18" />
+      </linearGradient>
+      <linearGradient id="mtnFarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#BDC5B9" stop-opacity="0.88" />
+        <stop offset="55%" stop-color="#CBD1C6" stop-opacity="0.78" />
+        <stop offset="100%" stop-color="#E9E7DC" stop-opacity="0.92" />
+      </linearGradient>
+      <linearGradient id="mtnMidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#8C9982" stop-opacity="0.86" />
+        <stop offset="50%" stop-color="#A6B098" stop-opacity="0.8" />
+        <stop offset="100%" stop-color="#DBD8C7" stop-opacity="0.95" />
+      </linearGradient>
+      <linearGradient id="mtnMidRidgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#768466" stop-opacity="0.72" />
+        <stop offset="100%" stop-color="#C8C6B2" stop-opacity="0.88" />
+      </linearGradient>
+      <linearGradient id="meadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#9CA26B" stop-opacity="0.52" />
+        <stop offset="50%" stop-color="#7C854E" stop-opacity="0.65" />
+        <stop offset="100%" stop-color="#F3F0E6" stop-opacity="1" />
+      </linearGradient>
+      <radialGradient id="sparkleGoldGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+        <stop offset="35%" stop-color="#FFE9A0" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#D4A237" stop-opacity="0" />
+      </radialGradient>
+
+      <!-- Reusable Marigold & Mango-Leaf Toran Garland -->
+      <g id="marigold-toran-motif">
+        <path
+          d="M0,14 Q150,48 300,14 Q450,48 600,14 Q750,48 900,14 Q1050,48 1200,14"
+          fill="none"
+          stroke="#B58833"
+          stroke-width="2.2"
+        />
+        <!-- Mango leaves along the upper band -->
+        <g fill="#426836" opacity="0.92">
+          <path d="M40,4 C47,16 45,28 38,34 C32,26 33,14 40,4 Z" />
+          <path d="M90,10 C98,22 96,34 89,40 C83,32 84,20 90,10 Z" />
+          <path d="M150,18 C158,30 156,42 149,48 C143,40 144,28 150,18 Z" />
+          <path d="M210,10 C218,22 216,34 209,40 C203,32 204,20 210,10 Z" />
+          <path d="M260,4 C267,16 265,28 258,34 C252,26 253,14 260,4 Z" />
+          <path d="M340,4 C347,16 345,28 338,34 C332,26 333,14 340,4 Z" />
+          <path d="M390,10 C398,22 396,34 389,40 C383,32 384,20 390,10 Z" />
+          <path d="M450,18 C458,30 456,42 449,48 C443,40 444,28 450,18 Z" />
+          <path d="M510,10 C518,22 516,34 509,40 C503,32 504,20 510,10 Z" />
+          <path d="M560,4 C567,16 565,28 558,34 C552,26 553,14 560,4 Z" />
+          <path d="M640,4 C647,16 645,28 638,34 C632,26 633,14 640,4 Z" />
+          <path d="M690,10 C698,22 696,34 689,40 C683,32 684,20 690,10 Z" />
+          <path d="M750,18 C758,30 756,42 749,48 C743,40 744,28 750,18 Z" />
+          <path d="M810,10 C818,22 816,34 809,40 C803,32 804,20 810,10 Z" />
+          <path d="M860,4 C867,16 865,28 858,34 C852,26 853,14 860,4 Z" />
+          <path d="M940,4 C947,16 945,28 938,34 C932,26 933,14 940,4 Z" />
+          <path d="M990,10 C998,22 996,34 989,40 C983,32 984,20 990,10 Z" />
+          <path d="M1050,18 C1058,30 1056,42 1049,48 C1043,40 1044,28 1050,18 Z" />
+          <path d="M1110,10 C1118,22 1116,34 1109,40 C1103,32 1104,20 1110,10 Z" />
+          <path d="M1160,4 C1167,16 1165,28 1158,34 C1152,26 1153,14 1160,4 Z" />
+        </g>
+        <!-- Hanging jasmine & brass bell drops at arch peaks & centers -->
+        <g stroke="#B58833" stroke-width="1.2">
+          <line x1="150" y1="30" x2="150" y2="56" />
+          <line x1="300" y1="14" x2="300" y2="48" />
+          <line x1="450" y1="30" x2="450" y2="56" />
+          <line x1="600" y1="14" x2="600" y2="48" />
+          <line x1="750" y1="30" x2="750" y2="56" />
+          <line x1="900" y1="14" x2="900" y2="48" />
+          <line x1="1050" y1="30" x2="1050" y2="56" />
+        </g>
+        <g fill="#FFFDF6" stroke="#DFCCA6" stroke-width="0.7">
+          <circle cx="150" cy="48" r="3.4" />
+          <circle cx="300" cy="39" r="3.4" />
+          <circle cx="450" cy="48" r="3.4" />
+          <circle cx="600" cy="39" r="3.4" />
+          <circle cx="750" cy="48" r="3.4" />
+          <circle cx="900" cy="39" r="3.4" />
+          <circle cx="1050" cy="48" r="3.4" />
+        </g>
+        <g fill="#B58833">
+          <path d="M145,58 Q150,51 155,58 L157,63 L143,63 Z" />
+          <path d="M295,49 Q300,42 305,49 L307,54 L293,54 Z" />
+          <path d="M445,58 Q450,51 455,58 L457,63 L443,63 Z" />
+          <path d="M595,49 Q600,42 605,49 L607,54 L593,54 Z" />
+          <path d="M745,58 Q750,51 755,58 L757,63 L743,63 Z" />
+          <path d="M895,49 Q900,42 905,49 L907,54 L893,54 Z" />
+          <path d="M1045,58 Q1050,51 1055,58 L1057,63 L1043,63 Z" />
+        </g>
+        <!-- Saffron & Golden Marigold (Genda Phool) Blooms -->
+        <g>
+          <circle cx="65" cy="21" r="9.5" fill="#E17C18" /><circle cx="65" cy="21" r="5.5" fill="#F5AC28" />
+          <circle cx="115" cy="28" r="10" fill="#F19E1E" /><circle cx="115" cy="28" r="5.5" fill="#FFD15C" />
+          <circle cx="150" cy="31" r="11.5" fill="#DA6A16" /><circle cx="150" cy="31" r="6.5" fill="#F5AD28" />
+          <circle cx="185" cy="28" r="10" fill="#F19E1E" /><circle cx="185" cy="28" r="5.5" fill="#FFD15C" />
+          <circle cx="235" cy="21" r="9.5" fill="#E17C18" /><circle cx="235" cy="21" r="5.5" fill="#F5AC28" />
+          <circle cx="300" cy="15" r="11.5" fill="#6D1F28" /><circle cx="300" cy="15" r="6.5" fill="#F5AC28" />
+
+          <circle cx="365" cy="21" r="9.5" fill="#E17C18" /><circle cx="365" cy="21" r="5.5" fill="#F5AC28" />
+          <circle cx="415" cy="28" r="10" fill="#F19E1E" /><circle cx="415" cy="28" r="5.5" fill="#FFD15C" />
+          <circle cx="450" cy="31" r="11.5" fill="#DA6A16" /><circle cx="450" cy="31" r="6.5" fill="#F5AD28" />
+          <circle cx="485" cy="28" r="10" fill="#F19E1E" /><circle cx="485" cy="28" r="5.5" fill="#FFD15C" />
+          <circle cx="535" cy="21" r="9.5" fill="#E17C18" /><circle cx="535" cy="21" r="5.5" fill="#F5AC28" />
+          <circle cx="600" cy="15" r="11.5" fill="#6D1F28" /><circle cx="600" cy="15" r="6.5" fill="#F5AC28" />
+
+          <circle cx="665" cy="21" r="9.5" fill="#E17C18" /><circle cx="665" cy="21" r="5.5" fill="#F5AC28" />
+          <circle cx="715" cy="28" r="10" fill="#F19E1E" /><circle cx="715" cy="28" r="5.5" fill="#FFD15C" />
+          <circle cx="750" cy="31" r="11.5" fill="#DA6A16" /><circle cx="750" cy="31" r="6.5" fill="#F5AD28" />
+          <circle cx="785" cy="28" r="10" fill="#F19E1E" /><circle cx="785" cy="28" r="5.5" fill="#FFD15C" />
+          <circle cx="835" cy="21" r="9.5" fill="#E17C18" /><circle cx="835" cy="21" r="5.5" fill="#F5AC28" />
+          <circle cx="900" cy="15" r="11.5" fill="#6D1F28" /><circle cx="900" cy="15" r="6.5" fill="#F5AC28" />
+
+          <circle cx="965" cy="21" r="9.5" fill="#E17C18" /><circle cx="965" cy="21" r="5.5" fill="#F5AC28" />
+          <circle cx="1015" cy="28" r="10" fill="#F19E1E" /><circle cx="1015" cy="28" r="5.5" fill="#FFD15C" />
+          <circle cx="1050" cy="31" r="11.5" fill="#DA6A16" /><circle cx="1050" cy="31" r="6.5" fill="#F5AD28" />
+          <circle cx="1085" cy="28" r="10" fill="#F19E1E" /><circle cx="1085" cy="28" r="5.5" fill="#FFD15C" />
+          <circle cx="1135" cy="21" r="9.5" fill="#E17C18" /><circle cx="1135" cy="21" r="5.5" fill="#F5AC28" />
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Single data file + lightweight vanilla JS -->
+  <script src="data.js?v=19"></script>
+  <script src="script.js?v=21"></script>
+</body>
+</html>
