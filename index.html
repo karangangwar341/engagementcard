@@ -14,8 +14,8 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=16" />
-  <link rel="stylesheet" href="theme.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="theme.css?v=24" />
 </head>
 <body class="gate-locked">
   <!-- Ambient floating sage leaves, magnolia petals, and gold motes -->
@@ -273,88 +273,86 @@
             With the blessings of our elders, we joyfully invite you to celebrate with us.
           </p>
 
-          <a href="#hero-details-anchor" id="scroll-prompt" class="scroll-prompt">
-            <span id="scroll-prompt-text">Scroll to reveal details</span>
-            <svg class="scroll-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" />
+          <a href="#hero-details-anchor" id="scroll-prompt" class="scroll-prompt" aria-label="Scroll to reveal details">
+            <svg class="scroll-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v13" />
+              <path d="M7.5 13.5L12 18l4.5-4.5" />
             </svg>
           </a>
         </div>
 
-        <!-- Phase 2: Revealed Details Card (authentic Indian Jharokha / Mandap Stage Arch) -->
+        <!-- Phase 2: Revealed Details Royal Old Paper Scroll (unrolls smoothly as you scroll!) -->
         <div class="hero-phase hero-phase-reveal" aria-live="polite">
-          <div class="reveal-card">
-            <svg class="mandap-arch-svg" viewBox="0 0 500 440" preserveAspectRatio="none" aria-hidden="true">
-              <!-- Soft translucent ivory mandap interior -->
-              <path
-                class="mandap-fill"
-                d="M20,436 L20,148 Q26,112 58,100 Q82,70 128,64 Q176,34 250,18 Q324,34 372,64 Q418,70 442,100 Q474,112 480,148 L480,436 Q480,438 476,438 L24,438 Q20,438 20,436 Z"
-              />
-              <!-- Outer antique-gold scalloped Jharokha arch & mandap pillars -->
-              <path
-                class="mandap-outer-stroke"
-                d="M14,436 L14,424 L20,424 L20,152 L14,148 L22,144 Q28,110 58,98 Q84,68 128,62 Q176,32 250,16 Q324,32 372,62 Q416,68 442,98 Q472,110 478,144 L486,148 L480,152 L480,424 L486,424 L486,436 Z"
-              />
-              <!-- Inner maroon scalloped arch hairline & pillar inner line -->
-              <path
-                class="mandap-inner-stroke"
-                d="M29,424 L29,154 Q36,120 64,108 Q90,80 132,74 Q180,44 250,28 Q320,44 368,74 Q410,80 436,108 Q464,120 471,154 L471,424 Z"
-              />
-              <!-- Subtle vertical pillar detail lines -->
-              <line x1="20" y1="152" x2="20" y2="424" class="mandap-pillar-line" />
-              <line x1="480" y1="152" x2="480" y2="424" class="mandap-pillar-line" />
-              <!-- Antique-gold kalash / lotus finial at arch peak -->
-              <path d="M250,2 L254,10 L250,16 L246,10 Z" fill="#B58833" />
-              <circle cx="250" cy="17" r="2.6" fill="#6D1F28" stroke="#B58833" stroke-width="1" />
-            </svg>
-            <div class="reveal-card-inner">
-              <p class="reveal-kicker">Your Company Is Awaited</p>
+          <div class="reveal-card royal-scroll">
+            <!-- Top turned teakwood & antique-gold scroll roller -->
+            <div class="scroll-roller scroll-roller-top" aria-hidden="true">
+              <span class="roller-finial roller-finial-left"></span>
+              <span class="roller-rod"></span>
+              <span class="roller-finial roller-finial-right"></span>
+            </div>
 
-              <div class="reveal-date-row">
-                <span id="card-date-day" class="reveal-date-part">29</span>
-                <span class="reveal-date-sep" aria-hidden="true">|</span>
-                <span id="card-date-month" class="reveal-date-part">JANUARY</span>
-                <span class="reveal-date-sep" aria-hidden="true">|</span>
-                <span id="card-date-year" class="reveal-date-part">2027</span>
-              </div>
+            <!-- Unrolling aged parchment body -->
+            <div class="scroll-body-wrap">
+              <div class="scroll-parchment-sheet">
+                <div class="reveal-card-inner">
+                  <p class="reveal-kicker">Your Company Is Awaited</p>
 
-              <p id="card-time-text" class="reveal-time">At 7:00 PM onwards</p>
+                  <div class="reveal-date-row">
+                    <span id="card-date-day" class="reveal-date-part">29</span>
+                    <span class="reveal-date-sep" aria-hidden="true">|</span>
+                    <span id="card-date-month" class="reveal-date-part">JANUARY</span>
+                    <span class="reveal-date-sep" aria-hidden="true">|</span>
+                    <span id="card-date-year" class="reveal-date-part">2027</span>
+                  </div>
 
-              <div class="reveal-venue">
-                <strong id="card-venue-name">Shree Lakshmi Vatika Marriage Garden</strong>
-                <span id="card-venue-address">Pakka Talab, Purbia Tola, Etawah, UP 206001</span>
-              </div>
+                  <p id="card-time-text" class="reveal-time">At 7:00 PM onwards</p>
 
-              <div id="hero-quick-schedule" class="quick-schedule-pill">
-                <!-- Populated from data.js -->
-              </div>
+                  <div class="reveal-venue">
+                    <strong id="card-venue-name">Shree Lakshmi Vatika Marriage Garden</strong>
+                    <span id="card-venue-address">Pakka Talab, Purbia Tola, Etawah, UP 206001</span>
+                  </div>
 
-              <div id="countdown" class="countdown-grid" role="timer" aria-label="Countdown to the celebration">
-                <div class="countdown-box">
-                  <span id="cd-days" class="countdown-num">00</span>
-                  <span id="cd-days-label" class="countdown-label">Days</span>
-                </div>
-                <div class="countdown-box">
-                  <span id="cd-hours" class="countdown-num">00</span>
-                  <span id="cd-hours-label" class="countdown-label">Hours</span>
-                </div>
-                <div class="countdown-box">
-                  <span id="cd-mins" class="countdown-num">00</span>
-                  <span id="cd-mins-label" class="countdown-label">Mins</span>
-                </div>
-                <div class="countdown-box">
-                  <span id="cd-secs" class="countdown-num">00</span>
-                  <span id="cd-secs-label" class="countdown-label">Secs</span>
+                  <div id="hero-quick-schedule" class="quick-schedule-pill">
+                    <!-- Populated from data.js -->
+                  </div>
+
+                  <div id="countdown" class="countdown-grid" role="timer" aria-label="Countdown to the celebration">
+                    <div class="countdown-box">
+                      <span id="cd-days" class="countdown-num">00</span>
+                      <span id="cd-days-label" class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-box">
+                      <span id="cd-hours" class="countdown-num">00</span>
+                      <span id="cd-hours-label" class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-box">
+                      <span id="cd-mins" class="countdown-num">00</span>
+                      <span id="cd-mins-label" class="countdown-label">Mins</span>
+                    </div>
+                    <div class="countdown-box">
+                      <span id="cd-secs" class="countdown-num">00</span>
+                      <span id="cd-secs-label" class="countdown-label">Secs</span>
+                    </div>
+                  </div>
+                  <p id="countdown-done" class="countdown-done" hidden></p>
+
+                  <a href="#events" id="explore-btn" class="btn btn-primary reveal-cta">
+                    <span>Explore Celebrations</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </a>
                 </div>
               </div>
-              <p id="countdown-done" class="countdown-done" hidden></p>
 
-              <a href="#events" id="explore-btn" class="btn btn-primary reveal-cta">
-                <span>Explore Celebrations</span>
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
-              </a>
+              <!-- Moving bottom roller that tracks the exact unrolling parchment edge -->
+              <div class="scroll-roller-bottom-track" aria-hidden="true">
+                <div class="scroll-roller scroll-roller-bottom">
+                  <span class="roller-finial roller-finial-left"></span>
+                  <span class="roller-rod"></span>
+                  <span class="roller-finial roller-finial-right"></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -648,6 +646,6 @@
 
   <!-- Single data file + lightweight vanilla JS -->
   <script src="data.js?v=20"></script>
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=23"></script>
 </body>
 </html>

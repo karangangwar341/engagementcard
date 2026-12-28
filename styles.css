@@ -700,7 +700,7 @@ textarea {
 
 .hero-details-anchor {
   position: absolute;
-  top: 52%;
+  top: 42%;
   left: 0;
   width: 1px;
   height: 1px;
@@ -1171,32 +1171,26 @@ textarea {
 
 .scroll-prompt {
   display: inline-flex;
-  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  min-height: 42px;
-  font-size: clamp(0.72rem, 1.5vw, 0.8rem);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   color: var(--sage-dark);
-  padding: 0.55rem 1.25rem;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 253, 248, 0.88);
-  border: 1px solid rgba(91, 118, 80, 0.28);
-  backdrop-filter: blur(6px);
-  transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  opacity: 0.82;
+  transition: transform 160ms var(--ease-out), opacity 180ms ease;
 }
 
 .scroll-prompt:hover {
-  background: var(--surface);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px -12px rgba(72, 48, 36, 0.28);
+  opacity: 1;
+  transform: translateY(2px);
 }
 
 .scroll-prompt:active {
-  transform: scale(0.97);
+  transform: scale(0.92);
 }
 
 .scroll-prompt:focus-visible {
@@ -1205,10 +1199,10 @@ textarea {
 }
 
 .scroll-chevron {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
-  animation: bob-down 2.1s ease-in-out infinite;
+  animation: bob-down 2.4s ease-in-out infinite;
 }
 
 @keyframes bob-down {
@@ -2216,6 +2210,10 @@ textarea {
 }
 
 @media (max-width: 639px) {
+  .hero-details-anchor {
+    top: 36%;
+  }
+
   .parallax-stage {
     height: 175vh;
   }

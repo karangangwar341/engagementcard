@@ -146,7 +146,10 @@
     setText("#hero-eyebrow", data.hero.eyebrow);
     setOptionalText("#hero-shlok", data.hero.shlokLine);
     setText("#hero-invitation", data.hero.invitationLine);
-    setText("#scroll-prompt-text", data.hero.scrollPrompt);
+    const scrollPromptEl = $("#scroll-prompt");
+    if (scrollPromptEl && data.hero.scrollPrompt) {
+      scrollPromptEl.setAttribute("aria-label", data.hero.scrollPrompt);
+    }
     setText("#card-date-day", data.hero.cardDateDay);
     setText("#card-date-month", data.hero.cardDateMonth);
     setText("#card-date-year", data.hero.cardDateYear);
@@ -468,11 +471,15 @@
     const meetEase = rawMeet * rawMeet * (3 - 2 * rawMeet);
     const rawRing = Math.max(0, Math.min(1, (progress - 0.42) / 0.22));
     const ringEase = rawRing * rawRing * (3 - 2 * rawRing);
+    // Scroll paper unroll: starts rolled at 0.20, unrolls smoothly to 1.0 by 0.62
+    const rawUnroll = Math.max(0, Math.min(1, (progress - 0.20) / 0.42));
+    const unrollEase = rawUnroll * rawUnroll * (3 - 2 * rawUnroll);
 
     const rootStyle = document.documentElement.style;
     rootStyle.setProperty("--scroll-p", progress.toFixed(4));
     rootStyle.setProperty("--meet-eased", meetEase.toFixed(4));
     rootStyle.setProperty("--ring-eased", ringEase.toFixed(4));
+    rootStyle.setProperty("--unroll-eased", unrollEase.toFixed(4));
 
     if (siteHeader) {
       siteHeader.classList.toggle("is-scrolled", progress > 0.22 || window.scrollY > 140);
@@ -481,7 +488,7 @@
       introPhase.classList.toggle("is-inactive", progress > 0.36);
     }
     if (revealPhase) {
-      revealPhase.classList.toggle("is-active", progress > 0.34);
+      revealPhase.classList.toggle("is-active", progress > 0.42);
     }
   }
 

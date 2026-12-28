@@ -435,8 +435,13 @@ body {
 
 .scroll-prompt {
   color: var(--olive-primary);
-  background: rgba(255, 253, 248, 0.92);
-  border-color: rgba(181, 136, 51, 0.45);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.scroll-prompt:hover {
+  color: var(--sage-dark);
 }
 
 .sprig-petal-center {
@@ -450,15 +455,20 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   7. AUTHENTIC CUSPED INDIAN MANDAP STAGE ARCH & OPEN COUNTDOWN
+   7. ROYAL ANCIENT PAPER SCROLL (UNROLLS SMOOTHLY ON SCROLL)
    -------------------------------------------------------------------------- */
 .hero-phase-reveal {
-  top: calc(var(--header-h) + 0.85rem);
+  top: calc(var(--header-h) + 1.25rem);
+  --unroll: var(--unroll-eased, 0);
+  --appear-t: clamp(0, calc((var(--scroll-p) - 0.14) / 0.12), 1);
+  opacity: var(--appear-t);
+  transform: translate3d(0, calc((1 - var(--appear-t)) * 18px), 0);
+  pointer-events: none;
 }
 
-.reveal-card {
+.royal-scroll {
   position: relative;
-  width: min(500px, 100%);
+  width: min(470px, calc(100% - 1.5rem));
   padding: 0;
   border-radius: 0;
   background: transparent;
@@ -466,59 +476,130 @@ body {
   -webkit-backdrop-filter: none;
   border: 0;
   box-shadow: none;
-  filter: drop-shadow(0 20px 38px rgba(72, 26, 30, 0.2));
+  filter: drop-shadow(0 20px 36px rgba(72, 34, 22, 0.22));
 }
 
-.mandap-arch-svg {
+/* Carved teakwood & antique-gold turned scroll rollers */
+.scroll-roller {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: calc(100% + 36px);
+  margin-left: -18px;
+  height: 22px;
+  z-index: 3;
+}
+
+.roller-rod {
+  flex: 1;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    #4c2b17 0%,
+    #8d5e37 22%,
+    #c69761 44%,
+    #9f6d40 68%,
+    #522f19 100%
+  );
+  border-top: 1px solid rgba(255, 228, 178, 0.45);
+  border-bottom: 1px solid rgba(44, 22, 10, 0.65);
+  box-shadow:
+    inset 0 0 0 1px rgba(181, 136, 51, 0.22),
+    0 5px 12px rgba(48, 24, 12, 0.28);
+}
+
+.roller-finial {
+  width: 24px;
+  height: 22px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    180deg,
+    #78531b 0%,
+    #d6af5e 32%,
+    #f3d893 48%,
+    #b68934 74%,
+    #664513 100%
+  );
+  border: 1px solid rgba(92, 62, 16, 0.55);
+  box-shadow: 0 3px 8px rgba(48, 24, 12, 0.3);
+}
+
+.roller-finial-left {
+  border-radius: 10px 3px 3px 10px;
+  margin-right: -1px;
+}
+
+.roller-finial-right {
+  border-radius: 3px 10px 10px 3px;
+  margin-left: -1px;
+}
+
+.scroll-body-wrap {
+  position: relative;
+  margin-top: -4px;
+}
+
+/* Aged vintage parchment sheet unrolled smoothly via GPU clip-path */
+.scroll-parchment-sheet {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 252, 242, 0.96) 52%, rgba(235, 217, 180, 0.94) 100%),
+    linear-gradient(90deg, #e5d0a4 0%, #fbf5e4 7%, #fffdf5 50%, #fbf5e4 93%, #e5d0a4 100%);
+  border-inline: 1px solid rgba(154, 114, 52, 0.52);
+  box-shadow:
+    inset 0 22px 24px -14px rgba(86, 52, 20, 0.32),
+    inset 0 -22px 24px -14px rgba(86, 52, 20, 0.28),
+    inset 14px 0 18px -12px rgba(132, 92, 42, 0.24),
+    inset -14px 0 18px -12px rgba(132, 92, 42, 0.24);
+  clip-path: inset(0 0 calc((1 - var(--unroll)) * 100%) 0);
+  will-change: clip-path;
+}
+
+/* Subtle inner maroon & antique-gold manuscript border */
+.scroll-parchment-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0.55rem 0.65rem;
+  border: 1px solid rgba(109, 31, 40, 0.22);
+  pointer-events: none;
+}
+
+/* Bottom roller track moves in lockstep with the clip-path bottom edge */
+.scroll-roller-bottom-track {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 4;
+  transform: translate3d(0, calc((var(--unroll) - 1) * 100%), 0);
+  will-change: transform;
 }
 
-.mandap-fill {
-  fill: rgba(255, 253, 248, 0.95);
-}
-
-.mandap-outer-stroke {
-  fill: none;
-  stroke: rgba(181, 136, 51, 0.72);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.mandap-inner-stroke {
-  fill: none;
-  stroke: rgba(109, 31, 40, 0.24);
-  stroke-width: 1;
-  stroke-linejoin: round;
-}
-
-.mandap-pillar-line {
-  stroke: rgba(181, 136, 51, 0.45);
-  stroke-width: 1;
+.scroll-roller-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
 }
 
 .reveal-card-inner {
   position: relative;
   z-index: 1;
-  padding: clamp(2.85rem, 6.4vh, 3.65rem) clamp(2.15rem, 5vw, 3.1rem) clamp(1.1rem, 2.2vh, 1.45rem);
+  padding: clamp(1.35rem, 2.8vh, 1.85rem) clamp(1.35rem, 3.4vw, 2.2rem) clamp(1.25rem, 2.5vh, 1.65rem);
   border-radius: 0;
   border: 0;
 }
 
 .reveal-kicker {
   color: var(--gold-accent);
-  font-size: 0.65rem;
-  letter-spacing: 0.22em;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
   margin-bottom: 0.24rem;
 }
 
 .reveal-date-row {
   color: var(--olive-primary);
-  font-size: clamp(1.42rem, 3.3vw, 1.95rem);
+  font-size: clamp(1.45rem, 3.4vw, 1.98rem);
   font-weight: 600;
   letter-spacing: 0.08em;
 }
@@ -531,7 +612,7 @@ body {
 
 .reveal-time {
   margin: 0.22rem 0 0.12rem;
-  font-size: clamp(0.98rem, 2vw, 1.1rem);
+  font-size: clamp(0.98rem, 2vw, 1.12rem);
   font-weight: 500;
   color: var(--olive-dark);
 }
@@ -555,9 +636,9 @@ body {
   gap: 0.18rem;
   padding: 0.44rem 0.85rem;
   margin-bottom: 0.6rem;
-  border-radius: 10px;
-  background: rgba(243, 234, 215, 0.45);
-  border: 1px solid rgba(181, 136, 51, 0.26);
+  border-radius: 8px;
+  background: rgba(235, 217, 180, 0.36);
+  border: 1px solid rgba(168, 126, 56, 0.3);
   font-size: 0.74rem;
   line-height: 1.38;
 }
@@ -574,10 +655,10 @@ body {
 /* Open hairline countdown */
 .countdown-grid {
   gap: 0;
-  border-top: 1px solid var(--border-soft);
-  border-bottom: 1px solid var(--border-soft);
+  border-top: 1px solid rgba(168, 126, 56, 0.35);
+  border-bottom: 1px solid rgba(168, 126, 56, 0.35);
   padding-block: 0.42rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.72rem;
 }
 
 .countdown-box {
@@ -596,7 +677,7 @@ body {
   top: 18%;
   bottom: 18%;
   width: 1px;
-  background: var(--border);
+  background: rgba(168, 126, 56, 0.4);
 }
 
 .countdown-num {
@@ -610,6 +691,14 @@ body {
   color: var(--gold-accent);
   font-size: 0.6rem;
   letter-spacing: 0.18em;
+}
+
+/* Reduced motion: show scroll completely unrolled immediately */
+@media (prefers-reduced-motion: reduce) {
+  .hero-phase-reveal {
+    --unroll: 1;
+    --appear-t: 1;
+  }
 }
 
 .layer-couple-stage {
@@ -1076,18 +1165,33 @@ body {
     --couple-h: clamp(228px, 34vh, 300px);
   }
 
-  .reveal-card {
-    border-radius: 0;
+  .royal-scroll {
+    width: min(334px, calc(100% - 2.2rem));
+  }
+
+  .scroll-roller {
+    width: calc(100% + 26px);
+    margin-left: -13px;
+    height: 18px;
+  }
+
+  .roller-rod {
+    height: 13px;
+  }
+
+  .roller-finial {
+    width: 18px;
+    height: 18px;
   }
 
   .reveal-card-inner {
     border-radius: 0;
-    padding: 4.5rem 1.45rem 1.05rem;
+    padding: 1.25rem 1.1rem 1.15rem;
   }
 
   .reveal-kicker {
-    font-size: 0.54rem;
-    letter-spacing: 0.14em;
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
   }
 
   .gate-seal-btn {
